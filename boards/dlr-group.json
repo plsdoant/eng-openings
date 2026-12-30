@@ -1,0 +1,10 @@
+{
+ "company": "DLR Group",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "dlrgroup",
+   "added": "2026-12-29"
+  }
+ ]
+}

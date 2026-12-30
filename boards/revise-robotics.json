@@ -1,0 +1,10 @@
+{
+ "company": "Revise Robotics",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "reviserobotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

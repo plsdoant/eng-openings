@@ -1,0 +1,6005 @@
+[
+ {
+  "title": "Product/Test Engineering Co-op",
+  "company": "Skyworks",
+  "locations": [
+   "Milpitas, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Back-End Engineer Intern",
+  "company": "Nebo",
+  "locations": [
+   "Atlanta, GA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Polymer Aerogels for Thermal Management in Extreme Environments (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Cleveland, Ohio"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Machine Learning Engineer Intern - Data Search - Visual Search",
+  "company": "TikTok",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "News Intern (Spring 2027)",
+  "company": "Sinclair",
+  "locations": [
+   "El Paso, TX, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Manufacturing Engineering",
+  "company": "L3Harris",
+  "locations": [
+   "Tempe, AZ"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Intern - AI HW & SoC (Canada)",
+  "company": "Tenstorrent",
+  "locations": [
+   "Ottawa, Ontario, Canada; Toronto, Ontario, Canada"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Site Reliability Engineering Intern",
+  "company": "Corsair",
+  "locations": [
+   "Milpitas, CA, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Medical Device Electrical Engineer Intern",
+  "company": "Vantage MedTech",
+  "locations": [
+   "Olathe, KS"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Design Engineering Intern - Bohemia, NY - Summer 2027",
+  "company": "GE Aerospace",
+  "locations": [
+   "Bohemia, NY"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI/ML Infrastructure Engineer Intern - Data-Arch-Tiktok Live",
+  "company": "TikTok",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Ops Intern",
+  "company": "Texas Instruments",
+  "locations": [
+   "New Taipei City, Taiwan"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027: Mechanical Engineering Intern, Shark (May to August)",
+  "company": "SharkNinja",
+  "locations": [
+   "Needham, MA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Engineering Intern - Spring/Summer 2027",
+  "company": "Hermeus",
+  "locations": [
+   "Atlanta, GA"
+  ],
+  "source": "lever",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electrical Design Engineer-Hardware Intern",
+  "company": "General Dynamics Mission Systems",
+  "locations": [
+   "Pittsfield, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Backend Developer Intern - Infrastructure Platform Delivery",
+  "company": "ByteDance",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Operations Engineering Intern",
+  "company": "Legrand",
+  "locations": [
+   "Mascoutah, IL, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Electrical Validation Engineer Intern",
+  "company": "Astera Labs",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Airframe/Structures Engineering Intern",
+  "company": "Astro Mechanica",
+  "locations": [
+   "San Francisco"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "NASA Jet Propulsion Laboratory (JPL) Internship Opportunities. SG - Summer 2027",
+  "company": "NASA",
+  "locations": [
+   "Pasadena, California"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Research Internship, Robotics",
+  "company": "The Allen Institute for AI",
+  "locations": [
+   "Seattle, WA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Audio Electronic Design Engineer Intern",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA",
+   "Fremont, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Integration & Test Engineering Intern",
+  "company": "AstroForge",
+  "locations": [
+   "Seal Beach"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analytics Engineering Co-op",
+  "company": "Risepoint",
+  "locations": [
+   "Remote in USA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "ASIC Verification/Design Engineering Intern",
+  "company": "Hewlett Packard Enterprise",
+  "locations": [
+   "Roseville, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Design Engineering Intern (CCE2)",
+  "company": "Astera Labs",
+  "locations": [
+   "San Jose, CA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Operations Engineering",
+  "company": "Integra",
+  "locations": [
+   "Akron, OH, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "AI Solutions Intern - Human Resources",
+  "company": "The Marzetti Company",
+  "locations": [
+   "Columbus, OH"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - AI Developer Tooling",
+  "company": "Keysight Technologies",
+  "locations": [
+   "Colorado Springs, CO"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Engineer / Lab Technician Intern",
+  "company": "Trener Robotics",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 Test Automation Engineering Intern",
+  "company": "Infleqtion",
+  "locations": [
+   "Louisville, Colorado"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Senior Intern - Technologist, Hardware Development Engineering (Studying Ph.D and Master's Degree)",
+  "company": "Western Digital",
+  "locations": [
+   "BangPa-in, PHRA NAKHON SI AYUTTHAYA, Thailand"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Algorithm Development Intern - Quant Research",
+  "company": "Hudson River Trading",
+  "locations": [
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "DRAM Technology Physical Design and Block-Level PPA Optimization Intern",
+  "company": "Micron Technology",
+  "locations": [
+   "Boise, ID"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Internship / AI & Automation Engineer – Innovation F/M",
+  "company": "Egis Group",
+  "locations": [
+   "Guyancourt, IDF, France"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Design Engineer Intern - CPU IP Engineering",
+  "company": "GlobalFoundries",
+  "locations": [
+   "Santa Clara, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineering Internship",
+  "company": "StructaLink Group",
+  "locations": [
+   "Andover, MA, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Research Intern - Embodied AI",
+  "company": "Field AI",
+  "locations": [
+   "Irvine, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Digital Design Engineering Intern",
+  "company": "Astera Labs",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Engineer Intern - Hardware & Software",
+  "company": "Trace Labs",
+  "locations": [
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Engineering AI Development Intern",
+  "company": "Celestica",
+  "locations": [
+   "Toronto, ON, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Scientific Machine Learning for PDE Surrogate Modeling Intern",
+  "company": "Mitsubishi Electric Research Laboratories",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Integrated Production Services Design Intern",
+  "company": "AMETEK",
+  "locations": [
+   "Pasadena, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI Engineer Intern - Mission Innovation Lab",
+  "company": "Carnegie Mellon University",
+  "locations": [
+   "Pittsburgh, PA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Biomechanics Fellow",
+  "company": "Minnesota Twins",
+  "locations": [
+   "Fort Myers, FL"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI Hardware Design Verification Engineer Intern - AI Hardware - Tesla AI",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA",
+   "Austin, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "PhD Intern - Materials Science (Summer 2027)",
+  "company": "formlabs",
+  "locations": [
+   "Somerville, MA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Industrial Design Intern (Summer 2027)",
+  "company": "formlabs",
+  "locations": [
+   "Somerville, MA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - Robotaxi Experience",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "General Engineering Lab and Test Engineer Co-op",
+  "company": "Landis+Gyr",
+  "locations": [
+   "Lafayette, IN"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Space Radiation Transport and Nuclear Cross Sections (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Hampton, Virginia"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Micro-Thruster and Nuclear Propulsion Design, Manufacture, Test, and Assembly (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Huntsville, Alabama"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Product Management Analyst Intern - CDO",
+  "company": "Royal Bank of Canada",
+  "locations": [
+   "Toronto, ON, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern (Summer 2027), Early Career",
+  "company": "Affirm",
+  "locations": [
+   "San Francisco, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Design for Test Intern - DFT",
+  "company": "NVIDIA",
+  "locations": [
+   "Santa Clara, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Artificial Intelligence/Machine Learning Engineer Intern - Search and Recommender Systems",
+  "company": "LinkedIn",
+  "locations": [
+   "Mountain View, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electrical Engineering Co-op - Electrical Engineering - Hardware Test",
+  "company": "Shield AI",
+  "locations": [
+   "Seattle, WA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Autonomy & Robotics Engineer Intern",
+  "company": "AeroVironment",
+  "locations": [
+   "Moorpark, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Product Management Intern - Oils & Lubricants",
+  "company": "Brunswick",
+  "locations": [
+   "Fond du Lac, WI"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Maintenance Systems & Asset Management Intern",
+  "company": "ContiTech",
+  "locations": [
+   "Auburn, Indiana, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "GE Aerospace Research - Composites Internship, 2027",
+  "company": "GE Aerospace",
+  "locations": [
+   "Niskayuna, NY"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Fabrication Technician & Operations Mentor for FIRST Robotics “The Pink Team” (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Merritt Island, Florida"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electronics Hardware Engineer Intern - Research & Development Engineering",
+  "company": "Eaton",
+  "locations": [
+   "Moon Twp, PA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Student Intern - Product Engineering",
+  "company": "John Deere",
+  "locations": [
+   "Cary, NC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineering Co-op Spring Opportunities (Jan-Jun 2027)",
+  "company": "SharkNinja",
+  "locations": [
+   "Needham, MA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Radio Frequency Test Engineering Co-op",
+  "company": "Skyworks",
+  "locations": [
+   "Woburn, MA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "AI Research & Engineering Intern",
+  "company": "NetraDyne",
+  "locations": [
+   "San Diego, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineer Intern, Design & Validation",
+  "company": "Collaborative Robotics",
+  "locations": [
+   "Santa Clara"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineering (AI Building) Intern (Summer 2027)",
+  "company": "Ralliant",
+  "locations": [
+   "Beaverton, OR, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Talent Acquisition",
+  "company": "Plexus",
+  "locations": [
+   "Penang, Malaysia"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineer Intern (Summer 2027)",
+  "company": "CRB",
+  "locations": [
+   "Kansas City, MO, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Finance Automation Engineer Intern",
+  "company": "Corsair",
+  "locations": [
+   "Milpitas, CA, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Enterprise Risk Management Intern (Summer 2027)",
+  "company": "Robinhood",
+  "locations": [
+   "Washington, DC"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Design Engineer Intern, CPU IP Engineering (Summer 2027)",
+  "company": "GlobalFoundries",
+  "locations": [
+   "Santa Clara, CA, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Firmware Engineering Co-Op",
+  "company": "Mercury Systems",
+  "locations": [
+   "Huntsville, AL"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Optical Metrology Intern",
+  "company": "Metalenz",
+  "locations": [
+   "Boston, MA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Materials Intern (Summer 2027)",
+  "company": "Formlabs",
+  "locations": [
+   "Somerville, MA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern Bachelors Materials and Process Engineering",
+  "company": "Honeywell Aerospace",
+  "locations": [
+   "Mississauga, ON, Canada"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Summer Intern, MS/PhD, Vehicle Dynamics Modeling and Simulation",
+  "company": "Waymo",
+  "locations": [
+   "Mountain View, CA, USA "
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "JUNIOR ANALYST INTERN",
+  "company": "Novogradac",
+  "locations": [
+   "Dallas, TX"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Metrology Intern",
+  "company": "Diamond Foundry",
+  "locations": [
+   "Bay Area, California"
+  ],
+  "source": "lever",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Test and Engineering Software Intern - Manufacturing Test Engineering - Software",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA",
+   "Houston, TX",
+   "Fremont, CA",
+   "Austin, TX",
+   "Reno, NV",
+   "Buffalo, NY"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing AI Engineering Intern",
+  "company": "onsemi",
+  "locations": [
+   "Hopewell Junction, NY"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Machine Learning Intern - Generative World Models & Controllable Simulation",
+  "company": "Waymo",
+  "locations": [
+   "Mountain View, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Motor Control Software Development and Validation Engineer, Summer 2027",
+  "company": "Lucid Motors",
+  "locations": [
+   "Newark, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hypersonic Computational Fluid Dynamics Intern (JHTO) (Summer 2027)",
+  "company": "NASA",
+  "locations": [
+   "Hampton, Virginia"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Software Engineer Intern - Connected Warfare",
+  "company": "Anduril",
+  "locations": [
+   "Washington, District of Columbia, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Engineering Intern III, Summer 2027 (Onsite)",
+  "company": "BAE Systems",
+  "locations": [
+   "San Diego, CA"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Landing and Impact Research (LandIR) Test Engineer (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Hampton, Virginia"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analog IC Design Engineering Intern",
+  "company": "Texas Instruments",
+  "locations": [
+   "Oulu, Finland"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Forward Deployed Engineer Intern - Applied AI",
+  "company": "Pace",
+  "locations": [
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Industrial Engineering Intern - Operations & Process Excellence",
+  "company": "Atoms",
+  "locations": [
+   "Nova Lima, BRA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Displays Software Engineer Intern",
+  "company": "Reliable Robotics",
+  "locations": [
+   "Mountain View, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electrical Test Engineering Co-Op",
+  "company": "Keenfinity",
+  "locations": [
+   "Fairport, NY, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Controls Engineering (Performance Tools)",
+  "company": "Nabors",
+  "locations": [
+   "Houston, TX, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 Engineering Internship, Manufacturing",
+  "company": "Mach Industries",
+  "locations": [
+   "Huntington Beach, California, United States; Victorville, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Manufacturing Engineer Co-Op",
+  "company": "Mercury Systems",
+  "locations": [
+   "Phoenix, AZ"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mandatory Internship in Product Management and Digital Strategy",
+  "company": "Bosch Home Comfort",
+  "locations": [
+   "München, BY, Germany"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Aircraft Design Engineer",
+  "company": "General Atomics",
+  "locations": [
+   "Adelanto, CA"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Market Data Product Management Intern",
+  "company": "Tradeweb",
+  "locations": [
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Autonomy Engineer Intern, Simulation & Robotics, 2027 (Zurich)",
+  "company": "Skydio",
+  "locations": [
+   "Zurich, Switzerland"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - Media Engine",
+  "company": "TikTok",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Computational Chemistry Materials Science (CCMS) Graduate Intern - Summer 2027",
+  "company": "Lawrence Livermore National Laboratory (LLNL)",
+  "locations": [
+   "Livermore, CA, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Science AI/ML Intern",
+  "company": "Takeda",
+  "locations": [
+   "Round Lake, IL"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 Intern - Metallurgical R&D",
+  "company": "ATI",
+  "locations": [
+   "Natrona Heights, PA"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Product/Test Engineer Summer Internship Program",
+  "company": "Texas Instruments",
+  "locations": [
+   "New Taipei City, Taiwan"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "R&D Engineer Intern",
+  "company": "Pennsylvania State University",
+  "locations": [
+   "Key West, FL"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI/Machine Learning Engineering Intern",
+  "company": "Gecko Robotics",
+  "locations": [
+   "New York City"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Summer Internship (MBA) - Product",
+  "company": "Duetti",
+  "locations": [
+   "New York, NY"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 Material Science/ Metallurgy Engineering Intern",
+  "company": "ATI",
+  "locations": [
+   "Monroe, NC"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Process Engineering",
+  "company": "Lilly USA",
+  "locations": [
+   "Ireland, Kinsale"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Systems Engineering Intern",
+  "company": "SoloPulse",
+  "locations": [
+   "Peachtree Corners, GA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Internship, Software Engineering (Summer 2027)",
+  "company": "Pivotal Aero",
+  "locations": [
+   "Palo Alto, CA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Test Engineer Co-op",
+  "company": "Teradyne",
+  "locations": [
+   "North Reading, MA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineer Co-op July-December",
+  "company": "Emerson Electric",
+  "locations": [
+   "Mansfield, MA, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Intern, Agentic Robotics",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineering Summer Intern",
+  "company": "Syska Hennessy Group",
+  "locations": [
+   "Hamilton, NJ"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Advanced SerDes & Analog/Mixed-Signal IC Design Intern",
+  "company": "Upscale AI",
+  "locations": [
+   "United States"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Internship Software Engineer, Fleet Platform",
+  "company": "Bedrock Robotics",
+  "locations": [
+   "New York, NY"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI & HPC Performance Engineering Intern",
+  "company": "Hewlett Packard Enterprise",
+  "locations": [
+   "Spring, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "LCS Computer Hardware Engineer (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Merritt Island, Florida"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Industrial Engineering Intern II, Summer 2027 - Nashua, NH",
+  "company": "BAE Systems",
+  "locations": [
+   "Nashua, NH"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern: Web Platform",
+  "company": "Corsair",
+  "locations": [
+   "Milpitas, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Product Management Intern - MBA - Power Solutions & Distribution",
+  "company": "Vertiv",
+  "locations": [
+   "Delaware, OH"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Manufacturing engineering",
+  "company": "Plexus",
+  "locations": [
+   "Guadalajara, Mexico"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "VLSI CAD and Design Methodologies Intern",
+  "company": "SiMa.ai",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 | Americas | Returnship Program | Dallas | Operations | Seasonal Intern",
+  "company": "Goldman Sachs",
+  "locations": [
+   "Dallas, TX, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Spring '27 Intern - Mechanical Engineering",
+  "company": "Moss",
+  "locations": [
+   "san francisco (dogpatch)"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "RF Test Engineer Intern - Summer 2027",
+  "company": "Impulse Space",
+  "locations": [
+   "Redondo Beach, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Embedded Software Engineering Intern - Summer 2027",
+  "company": "Lunar Outpost",
+  "locations": [
+   "Golden, CO"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Physical Design, Intern (Summer 2027)",
+  "company": "Lightmatter",
+  "locations": [
+   "Boston, MA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Intern",
+  "company": "Arista Networks",
+  "locations": [
+   "Nashua, NH, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Product Strategy & Development Intern",
+  "company": "CSAA Insurance Group",
+  "locations": [
+   "Arizona"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Industrial Engineer- Former Intern",
+  "company": "Arconic",
+  "locations": [
+   "Davenport, IA, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI/LLM Engineering PhD Intern",
+  "company": "Intel",
+  "locations": [
+   "Hillsboro, OR"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Engineer: Summer",
+  "company": "Standard Aero",
+  "locations": [
+   "Cincinnati, OH, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Product Operations Intern - Product Operations",
+  "company": "Q2",
+  "locations": [
+   "Austin, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI Engineer Apprentice",
+  "company": "Thales",
+  "locations": [
+   "Glasgow, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Industrial Engineering Intern - Systems Focus, Summer 2027",
+  "company": "BAE Systems",
+  "locations": [
+   "Westminster, CO, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Process Engineering Intern (Baguio)",
+  "company": "Texas Instruments",
+  "locations": [
+   "Baguio City, Benguet, Philippines"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Software Engineer Intern",
+  "company": "Veolia",
+  "locations": [
+   "Boulder, CO, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electrical Engineering Intern (Part Time, Spring 2027)",
+  "company": "Legrand",
+  "locations": [
+   "Syracuse, NY, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Embedded Software Engineering Intern (Summer)",
+  "company": "REGENT",
+  "locations": [
+   "North Kingstown, Rhode Island, USA"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Product Owner Intern",
+  "company": "Vontier",
+  "locations": [
+   "Raleigh, NC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Summer Reliability Engineering Undergraduate Intern/Co-op (R20094)",
+  "company": "MKS Inc.",
+  "locations": [
+   "Andover, MA, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Computer Vision Research Engineer - Intern",
+  "company": "Bobyard",
+  "locations": [
+   "San Francisco"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Fall 2027 Manufacturing Engineer Co-op",
+  "company": "Anduril",
+  "locations": [
+   "Ashville, Ohio, United States; Quincy, Massachusetts, United States; Santa Ana, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Process Engineering Intern (Student)",
+  "company": "Texas Instruments",
+  "locations": [
+   "AGUASCALIENTES, Mexico"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Civil Engineering Intern (Aviation) - Summer 2027",
+  "company": "RS&H",
+  "locations": [
+   "Atlanta, GA, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Internship – AI Platform Team",
+  "company": "Wellmark",
+  "locations": [
+   "Des Moines, IA, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Process Drafter Intern",
+  "company": "GHD",
+  "locations": [
+   "HARRISBURG, PA, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Quality Engineer Intern",
+  "company": "Minitab",
+  "locations": [
+   "State College, Pennsylvania, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineering Intern (Available 2027)",
+  "company": "Arup",
+  "locations": [
+   "Dallas, TX, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "FPGA Design Engineering Intern - FPGA Design",
+  "company": "Rivian",
+  "locations": [
+   "Champaign, IL"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "CAD Co-op Student - Water - Summer 2027",
+  "company": "Stantec",
+  "locations": [
+   "Winnipeg, MB, Canada"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Summer Research Program Intern - AI & Machine Learning Researcher, Group",
+  "company": "MIT Lincoln Laboratory",
+  "locations": [
+   "Lexington, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Final Year Internship Consultant - Transport, Manufacturing & Retail",
+  "company": "Sia Partners",
+  "locations": [
+   "Paris, Île-de-France, France"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Engineering Internship (Summer 2027)",
+  "company": "The American Housing",
+  "locations": [
+   "Austin"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Machine Learning Research Intern (Summer 2027)",
+  "company": "Scale AI",
+  "locations": [
+   "New York, NY; San Francisco, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing/Supply Chain Intern – Hooksett, NH – Summer 2027",
+  "company": "GE Aerospace",
+  "locations": [
+   "Hooksett, NH"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Data Engineer Co-op",
+  "company": "Found Energy",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Undergraduate Software Development Engineering Internships – Mexico",
+  "company": "Solidigm",
+  "locations": [
+   "Guadalajara, Jal., Mexico"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer Intern - Instrumentation Engineer APM",
+  "company": "Arcadis",
+  "locations": [
+   "Cork, Munster, Ireland"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 Systems Engineering Intern",
+  "company": "PDT Partners",
+  "locations": [
+   "New York, NY"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Power Amplifier Design Co-op",
+  "company": "Skyworks",
+  "locations": [
+   "Irvine, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Plant Engineer Intern",
+  "company": "Granite Construction",
+  "locations": [
+   "Jackson, MS, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Physical Design Engineer Intern",
+  "company": "Ambarella",
+  "locations": [
+   "US Headquarters"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer Associate Internship (Technical Risk Analyst)",
+  "company": "Navy Federal",
+  "locations": [
+   "Vienna, VA, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Packaging Engineering Intern - Summer",
+  "company": "Fab2",
+  "locations": [
+   "Austin"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Engineering Program Management",
+  "company": "Planet Labs",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Additive Engineering Intern (Spring 2027)",
+  "company": "Freeform",
+  "locations": [
+   "Los Angeles, CA (On-site)"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Intern, World Models, Multimodal Sensing",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Engineering Intern - Summer/Fall 2027",
+  "company": "Hermeus",
+  "locations": [
+   "Los Angeles, CA"
+  ],
+  "source": "lever",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineering Intern - Applications, Infotainment & Mobile (May/June - December 2027)",
+  "company": "Rivian and Volkswagen Group Technologies",
+  "locations": [
+   "Irvine, California"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Aerospace Intern New Grad",
+  "company": "Nidec",
+  "locations": [
+   "Atlanta, GA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern (2027) - Austin, TX",
+  "company": "Cloudflare",
+  "locations": [
+   "In-Office"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 Engineering Internship, Mechanical",
+  "company": "Mach Industries",
+  "locations": [
+   "Huntington Beach, California, United States; San Francisco, California, United States; San Luis Obispo, California, United States; Victorville, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Machine Learning Software Engineer Intern",
+  "company": "Rippling",
+  "locations": [
+   "SF"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Assembly, Integration, and Test Intern (Winter 2027)",
+  "company": "Astranis",
+  "locations": [
+   "San Francisco"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analog IC Design Engineer Intern - AI/ML",
+  "company": "Texas Instruments",
+  "locations": [
+   "Dallas, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI Hardware RTL Design Engineer Intern - AI Hardware",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA",
+   "Austin, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Framebuffer Driver Engineer Intern",
+  "company": "Apple",
+  "locations": [
+   "London, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Development Intern - Hardware",
+  "company": "Acuity",
+  "locations": [
+   "Brossard, QC, Canada"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Research Intern - AI Serving Systems and Hardware",
+  "company": "Microsoft",
+  "locations": [
+   "Vancouver, BC, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineering Intern, Brain Interfaces",
+  "company": "Neuralink",
+  "locations": [
+   "Austin, Texas, United States; South San Francisco, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Software Engineer Intern, Autonomy [Automation]",
+  "company": "Contoro",
+  "locations": [
+   "Austin, TX"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Automation & Controls Engineering Intern (Winter 2027)",
+  "company": "Astranis",
+  "locations": [
+   "San Francisco"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Civil Engineering Services Intern",
+  "company": "EQT Corporation",
+  "locations": [
+   "Canonsburg, PA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 Manufacturing Operations/Supply Chain Internship",
+  "company": "Wabtec",
+  "locations": [
+   "Erie, PA, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "High-speed Propulsion System Layout and Design (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Cleveland, Ohio"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "PhD Robotics Engineering Intern",
+  "company": "Cambridge Consultants",
+  "locations": [
+   "United Kingdom"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Research Scientist Intern - Ads Quality - PhD",
+  "company": "Meta",
+  "locations": [
+   "Menlo Park, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer, Internship - Production Infrastructure",
+  "company": "Palantir",
+  "locations": [
+   "Seattle, WA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Associate Intern – Elwood, Kansas (Summer 2027)",
+  "company": "Elanco",
+  "locations": [
+   "Elwood, KS, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "AMS CAD Engineer Intern",
+  "company": "Marvell",
+  "locations": [
+   "Irvine, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "QA Engineering Intern",
+  "company": "Copart",
+  "locations": [
+   "Dallas, TX - Headquarters"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI and Data Engineering Intern",
+  "company": "Valmont",
+  "locations": [
+   "Omaha, NE"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Service Engineering Summer Internship Positions",
+  "company": "Cummins",
+  "locations": [
+   "Columbus, IN, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Engineer Intern",
+  "company": "Hadrian",
+  "locations": [
+   "Los Angeles, CA"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Coded Structures Lab: Autonomous Robotic Construction of Space Infrastructure (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Moffett Field, California"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Quality Engineer (Summer 2027)",
+  "company": "Plexus",
+  "locations": [
+   "Nampa, ID"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Strategic Analyst Intern",
+  "company": "Copart",
+  "locations": [
+   "Dallas, TX - Headquarters"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Research Engineer Model Efficiency Intern",
+  "company": "Bitdeer",
+  "locations": [
+   "Austin, TX",
+   "Singapore"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Macy's 2027 MBA Internship – Customer & Digital Growth, Insights and Platforms – Strategy",
+  "company": "Macy's",
+  "locations": [
+   "New York, NY, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Automotive Engineer Intern",
+  "company": "Qualcomm",
+  "locations": [
+   "San Diego, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Research and Development Hardware Engineer Intern",
+  "company": "Keysight Technologies",
+  "locations": [
+   "Austin, TX"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer, Internship - Sovereign AI Systems",
+  "company": "Palantir",
+  "locations": [
+   "London, United Kingdom"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Serdes Failure Analysis Intern",
+  "company": "Astera Labs",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Flight Test Integration Engineer Intern (Summer 2027)",
+  "company": "Reliable Robotics",
+  "locations": [
+   "Mountain View, CA"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer Internship 2027 - Vehicle Validation Engineer",
+  "company": "PACCAR",
+  "locations": [
+   "Mount Vernon, WA, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineer Summer Intern",
+  "company": "Syska Hennessy Group",
+  "locations": [
+   "Dallas, TX"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Construction Materials Engineering Technician Co-Op/Internship",
+  "company": "SOCOTEC Global",
+  "locations": [
+   "Schuylerville, NY, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electronic Systems and Hardware Co-op",
+  "company": "Pennsylvania State University",
+  "locations": [
+   "Warminster Township, PA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Business Systems Engineer Intern (Summer 2027)",
+  "company": "formlabs",
+  "locations": [
+   "Somerville, MA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Civil/Geotechnical Engineering Intern - Energy & Resources (Summer 2027)",
+  "company": "Stantec",
+  "locations": [
+   "Denver, CO, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Quality Systems & Assurance",
+  "company": "Zekelman Industries (Atlas Tube)",
+  "locations": [
+   "4 Locations"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Associate Product Manager",
+  "company": "CoStar Group",
+  "locations": [
+   "Sunnyvale, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Civil Engineering Technician Summer Internship",
+  "company": "CME Associates, Inc.",
+  "locations": [
+   "Elmira, NY, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "FPGA Hardware Design Engineer Intern",
+  "company": "Altera",
+  "locations": [
+   "Marlow, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Electronics Design Engineer (Fall 2027, Spring/Summer 2028)",
+  "company": "Heron Power",
+  "locations": [
+   "Scotts Valley"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Architectural Engineering / Landscaping",
+  "company": "General Atomics",
+  "locations": [
+   "San Diego, CA"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Propulsion Engineering Intern",
+  "company": "Quantum Space",
+  "locations": [
+   "Rockville, MD or Hawthorne, CA "
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Project Engineer Intern",
+  "company": "ABEC",
+  "locations": [
+   "Bethlehem, PA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Electronic Design Engineer Intern",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Automation Software Engineering Intern - Summer",
+  "company": "Fab2",
+  "locations": [
+   "Austin"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Spring 2027: Product Development Co-op, Shark (January through June)",
+  "company": "SharkNinja",
+  "locations": [
+   "Needham, MA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Intern (Summer 27)",
+  "company": "Spaceium",
+  "locations": [
+   "Ottawa, Canada"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AMS Digital Design Engineer Intern",
+  "company": "Astera Labs",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - TikTok Search Data Infra",
+  "company": "TikTok",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Wireless Hardware Engineer Intern - Summer 2027",
+  "company": "Skydio",
+  "locations": [
+   "San Mateo, California, United States"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Audio AI Engineer Intern",
+  "company": "Skyworks",
+  "locations": [
+   "Hillsboro, OR"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - ERP",
+  "company": "Copart",
+  "locations": [
+   "Dallas, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Cloud Hardware Development Engineer Intern",
+  "company": "Amazon",
+  "locations": [
+   "Austin, TX",
+   "Cupertino, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Post-Silicon Validation Engineer Intern",
+  "company": "sambanovasystems",
+  "locations": [
+   "Austin, Texas, United States; San Jose, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Systems Engineer Intern - St. Pete Site",
+  "company": "Acron Aviation",
+  "locations": [
+   "St Petersburg, FL"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI-Native Software Engineering Intern",
+  "company": "Bosch Home Comfort",
+  "locations": [
+   "Tranås, Jönköpings län, Sweden"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Engineering Intern (Summer 2027)",
+  "company": "Freeform",
+  "locations": [
+   "Los Angeles, CA (On-site)"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Polymer Composite Materials and Manufacturing (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Cleveland, Ohio"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Internship for Mechanical/Electronic Engineering Students",
+  "company": "Plexus",
+  "locations": [
+   "Penang, Malaysia"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Engineering Co-Op 2027",
+  "company": "Rehlko",
+  "locations": [
+   "Sheboygan,WI"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Summer Internship Positions",
+  "company": "Cummins",
+  "locations": [
+   "Columbus, IN, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Quality Systems Co-op",
+  "company": "Keurig Dr Pepper",
+  "locations": [
+   "Burlington, MA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Machine Learning Engineer",
+  "company": "Jane Street",
+  "locations": [
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Materials Solutions Engineer Intern",
+  "company": "Entegris",
+  "locations": [
+   "Aurora, IL"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analog Hardware Design Intern",
+  "company": "Emerson Electric",
+  "locations": [
+   "Austin, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Test Engineering Intern",
+  "company": "Collaborative Robotics",
+  "locations": [
+   "Santa Clara"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Optical Design Software & Automation Engineer Intern",
+  "company": "Keysight Technologies",
+  "locations": [
+   "Pasadena, CA",
+   "Santa Clara, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineering Intern – Summer 2027",
+  "company": "Tanium",
+  "locations": [
+   "Durham, NC (Hybrid); Walnut Creek, CA (Hybrid)"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Apprentice - Level 6",
+  "company": "QinetiQ",
+  "locations": [
+   "Malvern, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Design Engineering Intern‬",
+  "company": "Atoms",
+  "locations": [
+   "Pittsburgh, PA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical and Manufacturing Engineering Internship - Summer 2027",
+  "company": "Kairos Power",
+  "locations": [
+   "Alameda, CA, Albuquerque, NM, or Oak Ridge, TN"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Cross Media Design Internship (m/f/x)",
+  "company": "stow Group",
+  "locations": [
+   "Lokeren, Vlaanderen, Belgium"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analog Design Engineer Intern",
+  "company": "Analog Devices",
+  "locations": [
+   "Wilmington, MA",
+   "Durham, NC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Data Engineer Intern - Data Platform Global Live",
+  "company": "TikTok",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Internship - Manufacturing/Process Engineer",
+  "company": "Tiffany & Co.",
+  "locations": [
+   "Pelham, NY, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Human Factors Engineering Mechanical Design Internship (Summer 2027)",
+  "company": "NASA",
+  "locations": [
+   "Huntsville, Alabama"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Continuous Improvement",
+  "company": "Plexus",
+  "locations": [
+   "Guadalajara, Mexico"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electrical Engineer Intern - Electronics, RMS Manufacturing",
+  "company": "Lockheed Martin",
+  "locations": [
+   "Orlando, FL"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Engineering Intern (The National News Desk) (Spring 2027)",
+  "company": "Sinclair",
+  "locations": [
+   "Arlington, VA, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Space Structures Design Engineer (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Huntsville, Alabama"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 AI Engineering Intern",
+  "company": "ICONIQ Capital",
+  "locations": [
+   "New York, New York"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Cybersecurity Assessment Internship",
+  "company": "Legrand",
+  "locations": [
+   "Erba, Lombardia, Italy"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Summer Intern - Hardware Test, Software Engineering #6342",
+  "company": "Shield AI",
+  "locations": [
+   "Seattle, WA, US"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer, Tooling (Internship)",
+  "company": "Woven",
+  "locations": [
+   "Ann Arbor, MI"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI Research Engineer Intern - Summer",
+  "company": "Kira Learning",
+  "locations": [
+   "SF",
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Product Applications Engineer Intern",
+  "company": "Analog Devices",
+  "locations": [
+   "San Jose, CA",
+   "Canada",
+   "United States"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Wireless Hardware Engineer Intern",
+  "company": "Skydio",
+  "locations": [
+   "San Mateo, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Internship - Test Equipment Engineering",
+  "company": "Western Digital",
+  "locations": [
+   "Petaling Jaya, Selangor, Malaysia"
+  ],
+  "source": "smartrecruiters",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 | Software Engineer Intern - Game Development (Sports & Multiplayer)",
+  "company": "Nex",
+  "locations": [
+   "Hong Kong"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Engineer Intern - PhD",
+  "company": "Google",
+  "locations": [
+   "Palo Alto, CA",
+   "Cambridge, MA",
+   "Madison, WI",
+   "Seattle, WA",
+   "Washington, DC",
+   "SF",
+   "Austin, TX",
+   "LA",
+   "San Jose, CA",
+   "Irvine, CA",
+   "South SF",
+   "Redwood City, CA",
+   "Raleigh, NC",
+   "San Bruno, CA",
+   "Redmond, WA",
+   "Durham, NC",
+   "Ann Arbor, MI",
+   "Santa Cruz, CA",
+   "Chicago, IL",
+   "Goleta, CA",
+   "Pittsburgh, PA",
+   "Kirkland, WA",
+   "Reston, VA",
+   "NYC",
+   "Bellevue, WA",
+   "Sunnyvale, CA",
+   "Mountain View, CA",
+   "Portland, OR",
+   "Boulder, CO",
+   "Atlanta, GA",
+   "San Diego, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "IC Validation Engineer Intern - MS - Multiple Teams",
+  "company": "Marvell",
+  "locations": [
+   "Irvine, CA",
+   "Santa Clara, CA",
+   "Westlake Village, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineer Co-Op (Spring 2027)",
+  "company": "Leonardo DRS",
+  "locations": [
+   "Bridgeton, MO"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Digital Design Engineer Intern - Interim Engineering Intern - Systems",
+  "company": "Qualcomm",
+  "locations": [
+   "Toronto, ON, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Digital RTL Design Engineer Intern",
+  "company": "Astera Labs",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Computer Vision Research Engineer Intern",
+  "company": "Bobyard",
+  "locations": [
+   "SF"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "PhD Research Intern - AI Lab",
+  "company": "Interdigital",
+  "locations": [
+   "Los Altos, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineering Intern - Energy & Industrial (Summer 2027)",
+  "company": "Sargent & Lundy",
+  "locations": [
+   "Englewood, CO, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "June 2027 Co-Op Software Engineer - Hardware Test - 6381",
+  "company": "Shield AI",
+  "locations": [
+   "Seattle, WA"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "R&D PhD Summer Intern – Polymer Synthesis",
+  "company": "Procter & Gamble",
+  "locations": [
+   "Mason, OH, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - Tooling",
+  "company": "Woven",
+  "locations": [
+   "Ann Arbor, MI"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern: Quality Engineering (Summer 2027)",
+  "company": "RTX",
+  "locations": [
+   "East Hartford, CT"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Machine Learning Engineer Intern - Commerce Ads - Summer 2027",
+  "company": "TikTok",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineering Intern/Co-op (Spring or Summer 2027)",
+  "company": "Rugged Robotics",
+  "locations": [
+   "Houston, TX"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "System Validation Engineering Intern",
+  "company": "Rambus",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Electronics Engineer Apprentice - Level 6 Electrical and Electronic Engineering Degree Apprenticeship",
+  "company": "Thales",
+  "locations": [
+   "Templecombe, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "ISC URDP - Engineering - Summer 2027 Intern Phoenix AZ (U.S. Person Required)",
+  "company": "Honeywell Aerospace",
+  "locations": [
+   "Phoenix, AZ"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 - Electrical Engineering Internship, RF",
+  "company": "CesiumAstro",
+  "locations": [
+   "Westminster, CO"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Engineer-Mobile AI Co-op",
+  "company": "Huawei",
+  "locations": [
+   "Markham, ON, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Automotive Interior Design, Summer 2027",
+  "company": "Lucid Motors",
+  "locations": [
+   "Newark, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Propulsion Engineering Intern - Fall 2027",
+  "company": "Hermeus",
+  "locations": [
+   "Los Angeles, CA"
+  ],
+  "source": "lever",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Internship Behavior Machine Learning Engineer, World Models",
+  "company": "Bedrock Robotics",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineering Intern - Technology Analyst",
+  "company": "PIMCO",
+  "locations": [
+   "Austin, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Product Test Engineer Co-op",
+  "company": "Skyworks",
+  "locations": [
+   "United States"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Recommendation Product Manager Intern - Content Ecosystem",
+  "company": "TikTok",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - Machine Learning/Automated Reasoning",
+  "company": "Amazon",
+  "locations": [
+   "Boston, MA",
+   "Seattle, WA",
+   "Austin, TX",
+   "Irvine, CA",
+   "Arlington County, Arlington, VA",
+   "NYC",
+   "Bellevue, WA",
+   "Sunnyvale, CA",
+   "San Diego, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "SSD Hardware Engineering Intern",
+  "company": "Micron Technology",
+  "locations": [
+   "Longmont, CO"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Summer Intern – Radar Verification & Flight Test",
+  "company": "Echodyne",
+  "locations": [
+   "Kirkland, WA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Research Scientist Intern - Robotic Control Policy",
+  "company": "Meta",
+  "locations": [
+   "Redmond, WA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Engineer Intern - FPGA/ASIC",
+  "company": "Jane Street",
+  "locations": [
+   "London, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer Intern - Structural Engineer APM",
+  "company": "Arcadis",
+  "locations": [
+   "Cork, Munster, Ireland"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "AI Engineer, Intern",
+  "company": "Postman",
+  "locations": [
+   "San Francisco, CA, US"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Maintenance Engineering Intern - Summer 2027 - Campus Recruiting (Multiple Locations)",
+  "company": "Hormel Foods",
+  "locations": [
+   "Austin, MN, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Intern - Architecture - AI HW & System on a Chip",
+  "company": "Tenstorrent",
+  "locations": [
+   "Boston, MA",
+   "Austin, TX",
+   "Santa Clara, CA",
+   "Fort Collins, CO"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analog Design Engineer Intern - Audio",
+  "company": "Analog Devices",
+  "locations": [
+   "Edinburgh, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "(DoD SkillBridge), Specialist, Integration/Test Engineering",
+  "company": "L3Harris Technologies",
+  "locations": [
+   "Greenville, TX, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Intern, Tactile Sensing",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Engineering Intern - Part Time (BT-26245)",
+  "company": "Bastion Technologies",
+  "locations": [
+   "Huntsville, AL"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Legal Intern for the Office of General Counsel",
+  "company": "The State Bar of California",
+  "locations": [
+   "Los Angeles, CA, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Internship Process Mining",
+  "company": "Red Bull",
+  "locations": [
+   "Elsbethen, Salzburg, Austria"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, RF Engineer",
+  "company": "Planet Labs",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Industrial Design Internship – Rejuvenation",
+  "company": "Williams-Sonoma",
+  "locations": [
+   "Portland, OR, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Product/Test Engineer Intern - ATD",
+  "company": "Texas Instruments",
+  "locations": [
+   "Dallas, TX, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Quality and Reliability Engineer Intern",
+  "company": "Meta",
+  "locations": [
+   "Sunnyvale, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Memory Core Design Engineering Intern",
+  "company": "Solidigm",
+  "locations": [
+   "Rancho Cordova, CA, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Data Engineering Intern",
+  "company": "ibotta",
+  "locations": [
+   "Hybrid - Denver"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Human-Robot Interaction Based on Multimodal Scene Understanding Intern",
+  "company": "Mitsubishi Electric Research Laboratories",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotic Software Intern/Co-op (Spring or Summer 2027)",
+  "company": "Rugged Robotics",
+  "locations": [
+   "Houston, TX"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Intern, World Foundation Models",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Los Altos, CA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Research Intern - Neural Network Training and Hardware-Software Co-Design",
+  "company": "Meta",
+  "locations": [
+   "Redmond, WA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Mechanical Engineer",
+  "company": "SK hynix",
+  "locations": [
+   "San Jose"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Welding Support Co-op",
+  "company": "Multimatic",
+  "locations": [
+   "East Gwillimbury, Ontario"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Vehicle Dynamics Modeling and Simulation Intern - MS/PhD",
+  "company": "Waymo",
+  "locations": [
+   "Mountain View, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, RF Analog Circuit Design Engineer",
+  "company": "Samsung",
+  "locations": [
+   "San Jose, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Quality Engineering Intern III (Summer 2027) San Diego, CA",
+  "company": "BAE Systems",
+  "locations": [
+   "San Diego, CA, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Robotics Intern, Research Transfer and Operations",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Los Altos, CA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Design Assurance",
+  "company": "Plexus",
+  "locations": [
+   "Livingston, United Kingdom"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Co-Op - High School Students - Spring 2027",
+  "company": "Phoenix Contact",
+  "locations": [
+   "Middletown, Pennsylvania"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Automation Engineer",
+  "company": "Zekelman Industries (Atlas Tube)",
+  "locations": [
+   "Cambridge, OH"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Design Engineer Intern - Embedded Systems",
+  "company": "Moog",
+  "locations": [
+   "Blacksburg, VA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electronics Design Engineer Intern",
+  "company": "Heron Power",
+  "locations": [
+   "Scotts Valley, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Mechanical Test Engineer",
+  "company": "General Atomics",
+  "locations": [
+   "Huntsville, AL"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Integration & Test - Mechanical Engineering Intern [Winter 2027]",
+  "company": "Figure",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "[Bosch HcP – Internship] Production Intern",
+  "company": "Bosch Home Comfort",
+  "locations": [
+   "An Phuoc Commune, Vietnam"
+  ],
+  "source": "smartrecruiters",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Test Engineer (Summer 2027)",
+  "company": "Plexus",
+  "locations": [
+   "Buffalo Grove, IL"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Student Internship - Telecommunications AutoCAD Drafting",
+  "company": "Olsson",
+  "locations": [
+   "Lincoln, NE; North Kansas City, MO; Overland Park, KS"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Internship - Propulsion Engineering - Spring 2027",
+  "company": "Firefly Aerospace",
+  "locations": [
+   "TX · Cedar Park, TX"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Supplier Quality Intern",
+  "company": "Cummins",
+  "locations": [
+   "Shanghai, China"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Engineer Intern (Winter 2027)",
+  "company": "Gradient Robotics",
+  "locations": [
+   "San Francisco"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "System Electrical Engineering Intern",
+  "company": "Tacit",
+  "locations": [
+   "San Francisco"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "ASIC Design Engineer Intern - Video Silicon IP",
+  "company": "ByteDance",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 AI Engineer Intern",
+  "company": "Datacor",
+  "locations": [
+   "Remote, US"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical Designer Intern",
+  "company": "AON3D",
+  "locations": [
+   "Montréal, Quebec, Canada"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Thermal Engineer Intern - Summer 2027",
+  "company": "Vertiv",
+  "locations": [
+   "Westerville, OH"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analog Design Engineer Intern - Power Management",
+  "company": "Analog Devices",
+  "locations": [
+   "Edinburgh, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Radar Verification & Flight Test Intern",
+  "company": "Echodyne",
+  "locations": [
+   "Kirkland, WA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Co-Op - Manufacturing Engineering (Spring 2027)",
+  "company": "Howmet Aerospace",
+  "locations": [
+   "Barberton, OH, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "HDD Test Engineer Intern",
+  "company": "Western Digital",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Service Delivery Intern (IT Helpdesk) - Summer 2027",
+  "company": "RF-SMART",
+  "locations": [
+   "Jacksonville, Florida, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Data Engineer Intern",
+  "company": "iA",
+  "locations": [
+   "Indianapolis, IN"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analog IC Design Engineering Intern m/f/d",
+  "company": "Texas Instruments",
+  "locations": [
+   "Freising, Bayern, Germany"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 Guidance, Navigation, & Control Engineer Intern",
+  "company": "Anduril",
+  "locations": [
+   "Costa Mesa, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Embedded Hardware Intern",
+  "company": "Zurn Elkay Water Solutions",
+  "locations": [
+   "Milwaukee, WI"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Electronics Hardware Engineer Co-op",
+  "company": "Schneider Electric",
+  "locations": [
+   "Raleigh, NC",
+   "Cedar Rapids, IA"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Product Intern, C1",
+  "company": "CLEAR",
+  "locations": [
+   "New York, New York, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027 Intern - Product/ Process Engineer (Plate Product)",
+  "company": "ATI",
+  "locations": [
+   "Washington, PA"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Data Engineer Intern - Fleet Data, Self-Driving",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Business Development Data & Analytics Intern",
+  "company": "Vallourec",
+  "locations": [
+   "Houston, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Advanced Intelligence PhD Agentic AI for Manufacturing Internship",
+  "company": "Lilly USA",
+  "locations": [
+   "US, Indianapolis IN"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Optical Metrology Intern Summer 2027",
+  "company": "Metalenz",
+  "locations": [
+   "Boston, MA"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Internship - Electronic Design Engineer - Optimus - Winter/Spring 2027",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Avionics Engineer – Test Engineer Intern",
+  "company": "Intuitive Machines",
+  "locations": [
+   "Houston, TX"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Internship - Plainfield",
+  "company": "Niagara Bottling",
+  "locations": [
+   "Plainfield, IN, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Co-Op Positions",
+  "company": "Cummins",
+  "locations": [
+   "Columbus, IN, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Digital IC Design Engineer Intern",
+  "company": "Neuralink",
+  "locations": [
+   "South San Francisco, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "ONSITE - EPIC Test Engineer (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Edwards AFB, California"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Computer Vision and Artificial Intelligence Engineer - Image Processing UK",
+  "company": "MBDA",
+  "locations": [
+   "Bristol, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Advanced Gas Turbine Cycle Design (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Cleveland, Ohio"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Embedded Systems and Hardware Co-op",
+  "company": "Pennsylvania State University",
+  "locations": [
+   "Warminster Township, PA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Spring 2027: Mechanical Engineering Co-op, Shark (January to June)",
+  "company": "SharkNinja",
+  "locations": [
+   "Needham, MA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Physical AI & Robotics Intern (2027)",
+  "company": "Georgian Partners Growth",
+  "locations": [
+   "Toronto Headquarters"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Summer 2027: Mechanical Engineering Intern, Ninja (May to August)",
+  "company": "SharkNinja",
+  "locations": [
+   "Needham, MA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Research Intern - Spatial Intelligence for Robotics",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Microfabrication Industrial Engineering Co-Op, June 2027 - Dec 2027 (Group 08-84)",
+  "company": "MIT Lincoln Laboratory",
+  "locations": [
+   "Lexington, MA"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Advanced Manufacturing Engineering Intern",
+  "company": "Blue Ventis",
+  "locations": [
+   "Decatur, AL, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Process Engineering Intern",
+  "company": "Veolia",
+  "locations": [
+   "Minnetonka, MN, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - Fleet Platform",
+  "company": "Bedrock Robotics",
+  "locations": [
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "HBM Memory Design Engineer Intern - HBM",
+  "company": "Micron Technology",
+  "locations": [
+   "Richardson, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - Agentic Robotics",
+  "company": "Collaborative Robotics",
+  "locations": [
+   "Santa Clara, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Arena Engineering Intern",
+  "company": "PTC",
+  "locations": [
+   "San Mateo, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Embodied AI Engineer Intern - Advanced Intelligence - Real-World Manufacturing",
+  "company": "Lilly USA",
+  "locations": [
+   "Indianapolis, IN"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Nuclear Fuel Materials Characterization Intern (Summer 2027)",
+  "company": "NASA",
+  "locations": [
+   "Huntsville, Alabama"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mechanical or Quality Engineering Spring/Fall Co-op 2027 (Hattiesburg, MS)",
+  "company": "Rehlko",
+  "locations": [
+   "Hattiesburg,MS"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Additive Manufacturing Intern (Summer 2027)",
+  "company": "NASA",
+  "locations": [
+   "Cleveland, Ohio"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Analog Design Eng Intern - Power",
+  "company": "Texas Instruments",
+  "locations": [
+   "Dallas, TX, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Electric Hardware Engineer Intern",
+  "company": "Hewlett Packard Enterprise",
+  "locations": [
+   "Chippewa Falls, WI"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Test Automation Engineering Intern",
+  "company": "General Dynamics Mission Systems",
+  "locations": [
+   "Scottsdale, AZ"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "2027 US Mechanical Engineering Internship",
+  "company": "Axon",
+  "locations": [
+   "Arizona, USA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Test Engineer Intern - Space Technologies",
+  "company": "AeroVironment",
+  "locations": [
+   "Albuquerque, NM"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Engineering Intern - Spring 2027",
+  "company": "Thea Energy",
+  "locations": [
+   "Kearny, NJ"
+  ],
+  "source": "lever",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Mixed-Signal and Analog Circuit Design Engineer Intern",
+  "company": "Teradyne",
+  "locations": [
+   "Agoura Hills, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Spring 2027 Co-op - Operations",
+  "company": "Wabtec",
+  "locations": [
+   "Erie, PA, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Spring 2027: Mechanical Engineering Co-op, Ninja (January to June)",
+  "company": "SharkNinja",
+  "locations": [
+   "Needham, MA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "GE Aerospace Research - Advanced Manufacturing Lab - Laser Manufacturing, 2027 Internship",
+  "company": "GE Aerospace",
+  "locations": [
+   "Niskayuna, NY"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Manufacturing Engineer INTERN - Fayetteville, Arkansas",
+  "company": "AAF International (American Air Filter)",
+  "locations": [
+   "Fayetteville, AR, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Quantitative Engineer Intern",
+  "company": "Intercontinental Exchange",
+  "locations": [
+   "Atlanta, GA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Modeling Engineer Intern - Analytics, Simulation Sciences, Mass",
+  "company": "Radiance Technologies",
+  "locations": [
+   "Beavercreek, OH"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Material Process Engineering Intern",
+  "company": "L3Harris",
+  "locations": [
+   "Huntsville, AL"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Systems Engineering Intern Summer 2027",
+  "company": "Rocket Lab",
+  "locations": [
+   "Tucson, AZ"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - Distributed NoSQL Database Systems",
+  "company": "ByteDance",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern - Process Engineer (Summer 2027)",
+  "company": "Plexus",
+  "locations": [
+   "Nampa, ID"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer, Arene Tooling (FY27 Internship)",
+  "company": "Woven",
+  "locations": [
+   "Tokyo"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern, Java – Apps Team",
+  "company": "Forward Networks",
+  "locations": [
+   "Santa Clara"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Hardware Thermal Simulation Engineering Intern at UIUC Research Park (January-August 2027)",
+  "company": "Rivian and Volkswagen Group Technologies",
+  "locations": [
+   "Champaign, Illinois"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Co-op - Engineer I, ASIC Systems | 1830",
+  "company": "SiTime",
+  "locations": [
+   "Canada; Ottawa"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Development Test Engineering Intern (Summer 2027)",
+  "company": "Impulse Space",
+  "locations": [
+   "Redondo Beach, California"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Spring 2027: Industrial Design Co-op (January through June)",
+  "company": "SharkNinja",
+  "locations": [
+   "Needham, MA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Quality Engineering Intern III (Summer 2027) Endicott, NY",
+  "company": "BAE Systems",
+  "locations": [
+   "Endicott, NY, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Software Engineer Intern - Cloud Platform",
+  "company": "Semgrep",
+  "locations": [
+   "SF"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Intern, Electrical Engineer",
+  "company": "Zekelman Industries (Atlas Tube)",
+  "locations": [
+   "Birmingham, AL - Atlas"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "EV Thermal Systems Engineer Intern",
+  "company": "Slate Auto",
+  "locations": [
+   "The Center"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "tune"
+ },
+ {
+  "title": "Equipment Engineer Intern - Kiewit Equipment Services (Summer 2027) 1",
+  "company": "Kiewit",
+  "locations": [
+   "United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Ph.D. Intern - AI/ML & Design Automation",
+  "company": "Marvell Technology",
+  "locations": [
+   "Santa Clara, CA, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Personal Systems Engineering Intern",
+  "company": "HP Inc.",
+  "locations": [
+   "Spring, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Lighting Design Summer Intern",
+  "company": "Syska Hennessy Group",
+  "locations": [
+   "New York, NY "
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Sensor Characterization Co-Op",
+  "company": "Laminar",
+  "locations": [
+   "Boston, MA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Global Banking and Markets Intern Co-op - Global Analytic Financial Engineering - GAFE",
+  "company": "Scotiabank",
+  "locations": [
+   "Toronto, ON, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Intern – Manufacturing Engineer (Studying Bachelor or Master's Degree)",
+  "company": "Western Digital",
+  "locations": [
+   "BangPa-in, PHRA NAKHON SI AYUTTHAYA, Thailand"
+  ],
+  "source": "smartrecruiters",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Research Intern - Speech Processing",
+  "company": "Microsoft",
+  "locations": [
+   "Redmond, WA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "AI Product Operator Intern",
+  "company": "Niural",
+  "locations": [
+   "New York City"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Thermal and Fluid Sciences Engineering Co-Op Positions",
+  "company": "Cummins",
+  "locations": [
+   "Columbus, IN, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Summer 2027 Internship - Mechanical Engineering",
+  "company": "Xcimer Energy",
+  "locations": [
+   "Denver, CO"
+  ],
+  "source": "lever",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Robot Learning Intern - Robotics Learning",
+  "company": "Warp Sciences",
+  "locations": [
+   "South SF"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Marketing & Operations Analytics Co-op - Strategy & Analytics",
+  "company": "Risepoint",
+  "locations": [
+   "Remote in USA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Structures and Design Intern",
+  "company": "Intuitive Machines",
+  "locations": [
+   "Houston, TX"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Hardware Intern - Architecture, AI HW & SoC (USA)",
+  "company": "Tenstorrent",
+  "locations": [
+   "Austin, Texas, United States; Boston, Massachusetts, United States; Fort Collins, Colorado, United States; Santa Clara, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Civil Engineering Internship - Infrastructure (Summer 2027)",
+  "company": "Stantec",
+  "locations": [
+   "Okemos, MI, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Civil Design Intern",
+  "company": "GHD",
+  "locations": [
+   "BUFFALO, NY, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Applied AI Co-op",
+  "company": "Plot Technologies",
+  "locations": [
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Intern / Mechanical Engineering",
+  "company": "Constellium",
+  "locations": [
+   "Ravenswood, WV, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Business Systems Engineering Intern",
+  "company": "Los Angeles Capital",
+  "locations": [
+   "LA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "2027 Civil Engineer Internship",
+  "company": "KPFF Consulting Engineers",
+  "locations": [
+   "Sacramento, CA, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Systems & Safety Engineering Intern [Summer 2027]",
+  "company": "Zoox",
+  "locations": [
+   "Foster City, CA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Sensors Engineer Intern",
+  "company": "DwyerOmega",
+  "locations": [
+   "Westerville, OH"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Intern, Electric Engineer, Electronic Hardware",
+  "company": "Yazaki North America",
+  "locations": [
+   "Canton, MI, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Hardware Engineering Intern",
+  "company": "Bridge Neurotech",
+  "locations": [
+   "Redwood City"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Sourcing Engineering Intern",
+  "company": "JBT Marel",
+  "locations": [
+   "IN - Pune"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Generative AI based Imaging and Video R&D Intern",
+  "company": "Samsung Research America",
+  "locations": [
+   "Plano, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "CI Engineering Intern- Summer 2027",
+  "company": "RPM International",
+  "locations": [
+   "Lake Charles, LA, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Summer Intern - Index Design",
+  "company": "S&P Global",
+  "locations": [
+   "Dallas, TX"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Testing Division Electrical Engineering Internship (Summer 2027)",
+  "company": "NASA",
+  "locations": [
+   "Cleveland, Ohio"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Engineer Intern - RL Post-Training for LLMs",
+  "company": "Huawei",
+  "locations": [
+   "Vancouver, BC, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Industrial Engineer Intern",
+  "company": "Tactile Medical",
+  "locations": [
+   "New Brighton, Minnesota"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Programmer Analyst Co-op - Application Services, Fall 2026",
+  "company": "Institute of Nuclear Power Operations",
+  "locations": [
+   "Atlanta, GA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Co-Op, Reaction Prediction & Benchmarking",
+  "company": "Lila Sciences",
+  "locations": [
+   "Cambridge, MA USA; San Francisco, CA USA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Medical Device Electrical Engineer Intern (Summer 2027) - KS",
+  "company": "Vantage MedTech",
+  "locations": [
+   "Olathe, KS, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Spacecraft Test Engineering Intern (Summer 2027)",
+  "company": "Muon Space",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "AI Engineering Design Intern for Facility Design",
+  "company": "Haskell",
+  "locations": [
+   "Jacksonville, FL"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Intern- Manufacturing Engineer",
+  "company": "First Solar (US)",
+  "locations": [
+   "Gaffney, SC, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Summer 2027 - Adaptive Control for Active Structural Control (Internship)",
+  "company": "NASA",
+  "locations": [
+   "Edwards AFB, California"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Critical Infrastructure Analysis Graduate Intern - Cyber and Critical Infrastructure Summer Institute",
+  "company": "Lawrence Livermore National Laboratory (LLNL)",
+  "locations": [
+   "Livermore, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Sensor Systems Engineer Intern",
+  "company": "Bedrock Robotics",
+  "locations": [
+   "SF"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Railcar Productivity Intern - Network Operations",
+  "company": "Canadian National Railway",
+  "locations": [
+   "Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Applications Engineer Intern",
+  "company": "Emerson Electric",
+  "locations": [
+   "Shanghai, Shanghai, China"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Robot Arm Pick-and-Place Methodology Development Including Machine Vision / Triangulation Intern - Techno Character., Modeling",
+  "company": "STMicroelectronics",
+  "locations": [
+   "Edinburgh, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Test Engineer Intern - Vehicle Engineering",
+  "company": "Tesla",
+  "locations": [
+   "Palo Alto, CA",
+   "Fremont, CA",
+   "California"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Graphic Designer Intern/Volunteer",
+  "company": "Felix Magazine",
+  "locations": [
+   "Chicago, IL, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "iOS / iPadOS Engineering Intern",
+  "company": "Monolithic Power Systems",
+  "locations": [
+   "San Jose - California"
+  ],
+  "source": "workday",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Product Validation AI Engineering Intern - Validation & Characterization Engineering",
+  "company": "STMicroelectronics",
+  "locations": [
+   "Edinburgh, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Avionics Mechanical Engineer - Summer Internship 2027",
+  "company": "Inversion Space",
+  "locations": [
+   "Playa Vista, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Robot Optics Intern",
+  "company": "Neuralink",
+  "locations": [
+   "Austin, Texas, United States; South San Francisco, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Photonic Integrated Circuit Engineer Intern",
+  "company": "The Aerospace Corporation",
+  "locations": [
+   "El Segundo, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Digital Hardware Intern",
+  "company": "TetraMem",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "2027 Mechanical Engineer Intern",
+  "company": "Anduril",
+  "locations": [
+   "Atlanta, Georgia, United States; Boston, Massachusetts, United States; Broomfield, Colorado, United States; Colorado Springs, Colorado, United States; Costa Mesa, California, United States; Fort Collins, Colorado, United States; Irvine, California, United States; Reston, Virginia, United States; Seattle, Washington, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Optics Mfg Industrial Engineering Intern",
+  "company": "Nokia",
+  "locations": [
+   "United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Frontend Engineer Intern - Ads Interface",
+  "company": "TikTok",
+  "locations": [
+   "San Jose, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Engineering Intern - Product Validation",
+  "company": "Microchip Technology",
+  "locations": [
+   "Chandler, AZ"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Test & Reliability Engineering Intern",
+  "company": "Gecko Robotics",
+  "locations": [
+   "Pittsburgh"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Robotics Research – Humanoid Manipulation Intern",
+  "company": "Field AI",
+  "locations": [
+   "Boston, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Manufacturing Intern",
+  "company": "Atoms",
+  "locations": [
+   "San Francisco, CA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Automation and AI Co-op",
+  "company": "Glenmede",
+  "locations": [
+   "Philadelphia, PA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Manufacturing Design Engineering Internship - Spring 2027",
+  "company": "Path Robotics",
+  "locations": [
+   "Columbus, Ohio "
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Electrical Co-op",
+  "company": "Ausenco",
+  "locations": [
+   "Burlington, ON, Canada"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Product Development Intern - 2027 Product Development - US Consumer Services",
+  "company": "American Express",
+  "locations": [
+   "NYC"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Airfield Civil Engineering Intern - Summer 2027",
+  "company": "RS&H",
+  "locations": [
+   "Phoenix, AZ, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Research Intern - Electronic Design Automation",
+  "company": "NVIDIA",
+  "locations": [
+   "Santa Clara, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Materials Engineering Division (MED): Undergraduate Intern - Summer 2027",
+  "company": "Lawrence Livermore National Laboratory (LLNL)",
+  "locations": [
+   "Livermore, CA, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Robotics Intern, Teleoperation and Spatial Computing",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Instructional Design Intern",
+  "company": "Vulcan Elements",
+  "locations": [
+   "Benson, NC"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "IT Back Office Co-op",
+  "company": "Federal Home Loan Bank of Des Moines",
+  "locations": [
+   "Des Moines, IA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Electrical Engineering Intern (Summer 2027)",
+  "company": "Formlabs",
+  "locations": [
+   "Somerville, MA"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Avionics Production/Project Engineer Intern",
+  "company": "Intuitive Machines",
+  "locations": [
+   "Houston, TX"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "E-Coat Co-op",
+  "company": "Multimatic",
+  "locations": [
+   "East Gwillimbury, Ontario"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Cloud Platform Engineer Intern (San Jose)",
+  "company": "sambanovasystems",
+  "locations": [
+   "San Jose, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Robotics Intern - Agentic Robotics",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Cambridge, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "SkillBridge- Electrical Designer",
+  "company": "Kiewit",
+  "locations": [
+   "Lenexa, KS, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "AI Engineering Co-op Intern",
+  "company": "Commonwealth of Massachusetts",
+  "locations": [
+   "Boston, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "2027 Firmware Engineer Intern",
+  "company": "Anduril",
+  "locations": [
+   "Costa Mesa, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Product & Partnerships Industrial Placement Intern",
+  "company": "Lloyds Bank",
+  "locations": [
+   "Cardiff, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Space Vehicle Systems Engineering Intern, Summer 2027",
+  "company": "BAE Systems",
+  "locations": [
+   "Boulder, CO, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "GPU Formal Engineer Intern - 6 months",
+  "company": "Qualcomm",
+  "locations": [
+   "Cambridge, UK"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Systems Engineering Co-op - Open Systems Solutions - Summer/Fall 2027 - Onsite",
+  "company": "RTX",
+  "locations": [
+   "Cedar Rapids, IA"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "GenAI Engineer Co-op",
+  "company": "Royal Bank of Canada",
+  "locations": [
+   "Toronto, ON, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "2027 Manufacturing Engineering Intern",
+  "company": "Mercury Systems",
+  "locations": [
+   "Phoenix, AZ"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Digital IC Design Intern Co-op - BS/MS",
+  "company": "Marvell",
+  "locations": [
+   "Ottawa, ON, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Civil Engineering Intern- Summer 2027",
+  "company": "WSP",
+  "locations": [
+   "Minneapolis, MN, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "System Test Automation Engineer Intern",
+  "company": "Viasat",
+  "locations": [
+   "Germantown, MD"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Product and Strategy Intern Co-op",
+  "company": "Bank of Montreal",
+  "locations": [
+   "Toronto, ON, Canada"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Manufacturing Intern - Miami",
+  "company": "Niagara Bottling",
+  "locations": [
+   "Miami - Jupiter, FL"
+  ],
+  "source": "workday",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Co-Op – IT – Technical Security",
+  "company": "New York ISO",
+  "locations": [
+   "Rensselaer, New York, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "TV Format Sales & Production Intern",
+  "company": "DreamWorks Animation",
+  "locations": [
+   "London, United Kingdom"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Test Engineering Intern (Summer)",
+  "company": "REGENT",
+  "locations": [
+   "North Kingstown, Rhode Island, USA"
+  ],
+  "source": "ashby",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Product and Technology Intern (Spring 2027)",
+  "company": "First Solar (US)",
+  "locations": [
+   "Perrysburg, OH, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Mechanical Engineering Intern - Fall 2026",
+  "company": "Haag, a Salas O'Brien Company",
+  "locations": [
+   "Merritt Island, FL, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Moon Base 3D Visual Design (Summer 2027 internship)",
+  "company": "NASA",
+  "locations": [
+   "Moffett Field, California"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Mechanical Engineer - Summer Internship 2027",
+  "company": "Inversion Space",
+  "locations": [
+   "Playa Vista, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Performance Engineering Intern - Platform Performance and Power",
+  "company": "NVIDIA",
+  "locations": [
+   "Canada",
+   "Santa Clara, CA",
+   "United States"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Intern, PCBA Manufacturing",
+  "company": "Castelion",
+  "locations": [
+   "Torrance, CA"
+  ],
+  "source": "greenhouse",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Spring 2027: Control Systems & Algorithms Co-op (January to June)",
+  "company": "SharkNinja",
+  "locations": [
+   "Needham, MA, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Validation Engineering Intern",
+  "company": "Texas Instruments",
+  "locations": [
+   "Oulu, Finland"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "System Engineer - Optical DSP Intern (PhD) - Co-Op 2027",
+  "company": "Marvell Technology",
+  "locations": [
+   "Toronto, ON, Canada"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Summer Associate Internship (Product Security Engineer)",
+  "company": "Navy Federal",
+  "locations": [
+   "Vienna, VA, United States"
+  ],
+  "source": "oracle",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Robotics & Automation Intern",
+  "company": "NCR Atleos",
+  "locations": [
+   "Dundee, UK"
+  ],
+  "source": "simplify",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Internship AI Product Engineering",
+  "company": "Red Bull",
+  "locations": [
+   "Elsbethen, Salzburg, Austria"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Urban Design Intern (Summer 2027)",
+  "company": "Arup",
+  "locations": [
+   "Austin, TX, United States"
+  ],
+  "source": "jobright",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Research Scientist Intern - Physics-Grounded Multimodal Robot Learning",
+  "company": "Meta",
+  "locations": [
+   "Redmond, WA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Student Intern (Civil or Structural Engineering)",
+  "company": "RE/SPEC",
+  "locations": [
+   "Juneau, AK, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Quality Assurance Intern – Elwood, KS (Summer 2027)",
+  "company": "Elanco",
+  "locations": [
+   "Elwood, KS, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Accelerated Science Intern, Representation Learning for Molecules and Materials",
+  "company": "Toyota Research Institute",
+  "locations": [
+   "Los Altos, CA"
+  ],
+  "source": "lever",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Summer 2027 - Electrical Engineering Intern",
+  "company": "Shield AI",
+  "locations": [
+   "Dallas, TX, US"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Accounting Co-op",
+  "company": "AtriCure",
+  "locations": [
+   "Mason, OH"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Maintenance Engineer Intern (Summer 2027)",
+  "company": "Dyno Nobel",
+  "locations": [
+   "Cheyenne, WY, United States"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Hardware Engineer Intern, Vehicle Systems [Summer 2027]",
+  "company": "Zoox",
+  "locations": [
+   "Foster City, CA"
+  ],
+  "source": "lever",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Simulation Engineering Intern",
+  "company": "Lunar Outpost",
+  "locations": [
+   "Golden, CO"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Quality Summer Internship Positions",
+  "company": "Cummins",
+  "locations": [
+   "Columbus, IN, United States"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Optical & Quantum Communications Intern (Summer 2027) - Group 67",
+  "company": "MIT Lincoln Laboratory",
+  "locations": [
+   "Lexington, MA"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Cyber Engineering Intern - Summer 2027",
+  "company": "CACI",
+  "locations": [
+   "Aberdeen Proving Ground, MD"
+  ],
+  "source": "spacejobs",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Value Engineering Intern (Summer 2027)",
+  "company": "Relay",
+  "locations": [
+   "Raleigh, NC"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Hardware Engineering Intern (Sensor Systems)",
+  "company": "Enable Inclusion",
+  "locations": [
+   "Greater Sudbury, ON, Canada"
+  ],
+  "source": "jobright",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Test Engineer Intern",
+  "company": "Dell Technologies",
+  "locations": [
+   "Bukit Mertajam, Pulau Pinang, Malaysia"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Product Marketing Manager Intern",
+  "company": "Parspec",
+  "locations": [
+   "Hybrid - San Mateo, California"
+  ],
+  "source": "ashby",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Weld Engineering Internship - Summer 2027",
+  "company": "United Launch Alliance",
+  "locations": [
+   "Decatur, AL"
+  ],
+  "source": "spacejobs",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Materials and Chemistry Institute (MaCI) Undergraduate Intern - Summer 2027",
+  "company": "Lawrence Livermore National Laboratory (LLNL)",
+  "locations": [
+   "Livermore, CA, United States"
+  ],
+  "source": "smartrecruiters",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "2027 Optical Payload Engineer Intern",
+  "company": "Anduril",
+  "locations": [
+   "Costa Mesa, California, United States"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Hardware Applications Engineer Intern - Physical AI",
+  "company": "NVIDIA",
+  "locations": [
+   "Santa Clara, CA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Product Marketing Intern - AI & Automation",
+  "company": "Eulerity",
+  "locations": [
+   "New York, NY"
+  ],
+  "source": "greenhouse",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Internship in Quality Engineer CR (12 months)",
+  "company": "Hologic",
+  "locations": [
+   "Alajuela, Costa Rica"
+  ],
+  "source": "oracle",
+  "label": "keep",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "R&D Intern - Electrical Engineering",
+  "company": "Baxter International",
+  "locations": [
+   "Round Lake, IL"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Sustainability Engineer Intern",
+  "company": "Ball",
+  "locations": [
+   "Westminster, CO"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": true,
+  "split": "holdout"
+ },
+ {
+  "title": "Product Design Office – AI Design Intern - PDO",
+  "company": "Stellantis",
+  "locations": [
+   "Auburn Hills, MI"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ },
+ {
+  "title": "Design Evaluation Engineer Intern",
+  "company": "Analog Devices",
+  "locations": [
+   "Wilmington, MA"
+  ],
+  "source": "simplify",
+  "label": "drop",
+  "ambiguous": false,
+  "split": "holdout"
+ }
+]

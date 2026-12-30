@@ -1,0 +1,10 @@
+{
+ "company": "Rockwell Automation",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "rockwellautomation.wd1/External_Rockwell_Automation",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Atomic Machines",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "atomicmachines",
+   "added": "2026-12-29"
+  }
+ ]
+}

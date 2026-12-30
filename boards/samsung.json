@@ -1,0 +1,10 @@
+{
+ "company": "Samsung",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "samsungsemiconductor",
+   "added": "2026-12-29"
+  }
+ ]
+}

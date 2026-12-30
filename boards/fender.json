@@ -1,0 +1,10 @@
+{
+ "company": "Fender",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "fender",
+   "added": "2026-12-29"
+  }
+ ]
+}

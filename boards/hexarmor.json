@@ -1,0 +1,10 @@
+{
+ "company": "HexArmor",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "hexarmor",
+   "added": "2026-12-29"
+  }
+ ]
+}

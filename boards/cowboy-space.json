@@ -1,0 +1,10 @@
+{
+ "company": "Cowboy Space",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "cowboyspace",
+   "added": "2026-12-29"
+  }
+ ]
+}

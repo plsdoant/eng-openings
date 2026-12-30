@@ -1,0 +1,10 @@
+{
+ "company": "Medra",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "medraai",
+   "added": "2026-12-29"
+  }
+ ]
+}

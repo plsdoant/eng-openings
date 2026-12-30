@@ -1,0 +1,10 @@
+{
+ "company": "Verkada",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "verkada",
+   "added": "2026-12-29"
+  }
+ ]
+}

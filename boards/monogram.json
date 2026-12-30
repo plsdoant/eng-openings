@@ -1,0 +1,10 @@
+{
+ "company": "Monogram",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "monogram",
+   "added": "2026-12-29"
+  }
+ ]
+}

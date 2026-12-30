@@ -1,0 +1,10 @@
+{
+ "company": "Space Kinetic",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "spacekinetic",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "FOTH",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "foth",
+   "added": "2026-12-29"
+  }
+ ]
+}

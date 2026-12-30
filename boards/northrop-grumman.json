@@ -1,0 +1,10 @@
+{
+ "company": "Northrop Grumman",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "ngc.wd1/Northrop_Grumman_External_Site",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Antora Energy",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "antora",
+   "added": "2026-12-29"
+  }
+ ]
+}

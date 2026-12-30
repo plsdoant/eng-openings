@@ -1,0 +1,10 @@
+{
+ "company": "Tandem PV",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "tandempv",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Polar Semiconductor",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "polarsemi.wd501/Polar",
+   "added": "2026-12-29"
+  }
+ ]
+}

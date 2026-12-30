@@ -1,0 +1,10 @@
+{
+ "company": "Podium Automation",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "podium-automation",
+   "added": "2026-12-29"
+  }
+ ]
+}

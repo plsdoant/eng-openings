@@ -1,0 +1,10 @@
+{
+ "company": "Humanoid",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "humanoid",
+   "added": "2026-12-29"
+  }
+ ]
+}

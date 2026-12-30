@@ -1,0 +1,10 @@
+{
+ "company": "Toyota Research Institute",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "tri",
+   "added": "2026-12-29"
+  }
+ ]
+}

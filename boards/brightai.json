@@ -1,0 +1,10 @@
+{
+ "company": "BrightAI",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "brightai",
+   "added": "2026-12-29"
+  }
+ ]
+}

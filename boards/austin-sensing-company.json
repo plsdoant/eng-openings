@@ -1,0 +1,10 @@
+{
+ "company": "Austin Sensing Company",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "austinsensing",
+   "added": "2026-12-29"
+  }
+ ]
+}

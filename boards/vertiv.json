@@ -1,0 +1,10 @@
+{
+ "company": "Vertiv",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "egup.fa.us2.oraclecloud.com/CX",
+   "added": "2026-12-29"
+  }
+ ]
+}

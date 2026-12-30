@@ -1,0 +1,10 @@
+{
+ "company": "Rivet Industries",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "rivet",
+   "added": "2026-12-29"
+  }
+ ]
+}

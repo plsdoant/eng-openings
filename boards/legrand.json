@@ -1,0 +1,10 @@
+{
+ "company": "Legrand",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "iadugs.fa.ocs.oraclecloud.com/CX_1001",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "company": "Formlabs",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "formlabs",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "greenhouse",
+   "slug": "formlabsinternships",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Inclined Technologies",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "inclined",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Johnson Controls",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "jci.wd5/JCI",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Diligent Robotics",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "diligentrobotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

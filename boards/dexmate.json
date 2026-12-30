@@ -1,0 +1,10 @@
+{
+ "company": "Dexmate",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "dexmate",
+   "added": "2026-12-29"
+  }
+ ]
+}

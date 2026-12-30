@@ -1,0 +1,10 @@
+{
+ "company": "CHIRP Robotics",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "chirprobotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

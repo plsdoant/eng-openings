@@ -1,0 +1,10 @@
+{
+ "company": "Aypa Power",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "aypapower",
+   "added": "2026-12-29"
+  }
+ ]
+}

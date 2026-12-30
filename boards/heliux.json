@@ -1,0 +1,10 @@
+{
+ "company": "Heliux",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "heliux",
+   "added": "2026-12-29"
+  }
+ ]
+}

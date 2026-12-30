@@ -1,0 +1,15 @@
+{
+ "company": "Chevron",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "chevron.wd5/University",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "workday",
+   "slug": "chevron.wd5/jobs",
+   "added": "2026-12-29"
+  }
+ ]
+}

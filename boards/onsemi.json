@@ -1,0 +1,10 @@
+{
+ "company": "onsemi",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "hctz.fa.us2.oraclecloud.com/CX_1001",
+   "added": "2026-12-29"
+  }
+ ]
+}

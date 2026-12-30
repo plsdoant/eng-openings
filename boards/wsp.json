@@ -1,0 +1,10 @@
+{
+ "company": "WSP",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "emit.fa.ca3.oraclecloud.com/CX_2001",
+   "added": "2026-12-29"
+  }
+ ]
+}

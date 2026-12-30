@@ -1,0 +1,10 @@
+{
+ "company": "Zachry Group",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "fa-evfm-saasfaprod1.fa.ocs.oraclecloud.com/CX_1029",
+   "added": "2026-12-29"
+  }
+ ]
+}

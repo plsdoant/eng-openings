@@ -1,0 +1,10 @@
+{
+ "company": "McMaster-Carr",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "mcmastercarr",
+   "added": "2026-12-29"
+  }
+ ]
+}

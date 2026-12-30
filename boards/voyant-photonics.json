@@ -1,0 +1,10 @@
+{
+ "company": "Voyant Photonics",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "voyant-photonics",
+   "added": "2026-12-29"
+  }
+ ]
+}

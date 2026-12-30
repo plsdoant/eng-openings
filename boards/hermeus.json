@@ -1,0 +1,10 @@
+{
+ "company": "Hermeus",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "hermeus",
+   "added": "2026-12-29"
+  }
+ ]
+}

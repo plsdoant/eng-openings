@@ -1,0 +1,10 @@
+{
+ "company": "Ford Motor Company",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "efds.fa.em5.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

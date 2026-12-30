@@ -1,0 +1,10 @@
+{
+ "company": "Arconic",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "hdnn.fa.us6.oraclecloud.com/CX",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Bracket Bot",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "bracket-bot",
+   "added": "2026-12-29"
+  }
+ ]
+}

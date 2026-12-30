@@ -1,0 +1,10 @@
+{
+ "company": "Fervo Energy",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "fervoenergy",
+   "added": "2026-12-29"
+  }
+ ]
+}

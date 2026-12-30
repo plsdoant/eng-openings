@@ -1,0 +1,10 @@
+{
+ "company": "Silvus Technologies",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "silvus",
+   "added": "2026-12-29"
+  }
+ ]
+}

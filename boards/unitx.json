@@ -1,0 +1,10 @@
+{
+ "company": "UnitX",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "unitxlabs",
+   "added": "2026-12-29"
+  }
+ ]
+}

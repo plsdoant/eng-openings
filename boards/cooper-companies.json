@@ -1,0 +1,10 @@
+{
+ "company": "Cooper Companies",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "hcjy.fa.us2.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

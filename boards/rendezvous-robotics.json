@@ -1,0 +1,10 @@
+{
+ "company": "Rendezvous Robotics",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "rendezvousrobotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

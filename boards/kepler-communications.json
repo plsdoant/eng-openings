@@ -1,0 +1,10 @@
+{
+ "company": "Kepler Communications",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "kepler",
+   "added": "2026-12-29"
+  }
+ ]
+}

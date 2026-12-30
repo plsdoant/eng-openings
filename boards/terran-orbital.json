@@ -1,0 +1,10 @@
+{
+ "company": "Terran Orbital",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "terranorbitalcorporation",
+   "added": "2026-12-29"
+  }
+ ]
+}

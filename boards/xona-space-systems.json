@@ -1,0 +1,10 @@
+{
+ "company": "Xona Space Systems",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "xona-space",
+   "added": "2026-12-29"
+  }
+ ]
+}

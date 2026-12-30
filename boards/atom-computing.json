@@ -1,0 +1,10 @@
+{
+ "company": "Atom Computing",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "atomcomputing",
+   "added": "2026-12-29"
+  }
+ ]
+}

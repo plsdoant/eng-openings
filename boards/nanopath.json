@@ -1,0 +1,10 @@
+{
+ "company": "Nanopath",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "nanopathinc",
+   "added": "2026-12-29"
+  }
+ ]
+}

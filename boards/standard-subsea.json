@@ -1,0 +1,10 @@
+{
+ "company": "Standard Subsea",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "standardsubsea",
+   "added": "2026-12-29"
+  }
+ ]
+}

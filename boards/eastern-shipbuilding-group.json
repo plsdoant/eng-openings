@@ -1,0 +1,10 @@
+{
+ "company": "Eastern Shipbuilding Group",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "easternshipbuilding.wd12/EasternShipbuildingGroupsystem",
+   "added": "2026-12-29"
+  }
+ ]
+}

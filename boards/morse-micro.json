@@ -1,0 +1,10 @@
+{
+ "company": "Morse Micro",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "morse-micro",
+   "added": "2026-12-29"
+  }
+ ]
+}

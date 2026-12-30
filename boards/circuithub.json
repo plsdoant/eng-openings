@@ -1,0 +1,10 @@
+{
+ "company": "CircuitHub",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "circuithub",
+   "added": "2026-12-29"
+  }
+ ]
+}

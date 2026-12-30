@@ -1,0 +1,10 @@
+{
+ "company": "Katalyst Space Technologies",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "katalyst",
+   "added": "2026-12-29"
+  }
+ ]
+}

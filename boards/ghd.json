@@ -1,0 +1,10 @@
+{
+ "company": "GHD",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "ejov.fa.ca2.oraclecloud.com/CX",
+   "added": "2026-12-29"
+  }
+ ]
+}

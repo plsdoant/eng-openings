@@ -1,0 +1,10 @@
+{
+ "company": "Arcadis",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "ebcs.fa.em2.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

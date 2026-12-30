@@ -1,0 +1,10 @@
+{
+ "company": "Path Robotics",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "pathrobotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

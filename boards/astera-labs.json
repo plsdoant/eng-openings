@@ -1,0 +1,15 @@
+{
+ "company": "Astera Labs",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "asteraearlycareer2027",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "greenhouse",
+   "slug": "asteralabs",
+   "added": "2026-12-29"
+  }
+ ]
+}

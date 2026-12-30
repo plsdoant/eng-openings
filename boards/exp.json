@@ -1,0 +1,10 @@
+{
+ "company": "EXP",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "elcn.fa.us2.oraclecloud.com/CX",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Honeywell",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "ibqbjb.fa.ocs.oraclecloud.com/Honeywell",
+   "added": "2026-12-29"
+  }
+ ]
+}

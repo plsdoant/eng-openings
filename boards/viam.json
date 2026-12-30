@@ -1,0 +1,10 @@
+{
+ "company": "Viam",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "viamrobotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

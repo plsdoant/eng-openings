@@ -1,0 +1,10 @@
+{
+ "company": "Moderna",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "modernatx.wd1/M_tx",
+   "added": "2026-12-29"
+  }
+ ]
+}

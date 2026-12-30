@@ -1,0 +1,10 @@
+{
+ "company": "Nidus Technologies",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "nidus-technologies",
+   "added": "2026-12-29"
+  }
+ ]
+}

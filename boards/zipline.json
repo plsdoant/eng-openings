@@ -1,0 +1,10 @@
+{
+ "company": "Zipline",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "flyzipline",
+   "added": "2026-12-29"
+  }
+ ]
+}

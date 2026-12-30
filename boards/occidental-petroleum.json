@@ -1,0 +1,15 @@
+{
+ "company": "Occidental Petroleum",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "oxy.wd5/Corporate",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "workday",
+   "slug": "oxy.wd5/UniversityRelations",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Matic",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "MaticRobots",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Williams-Sonoma",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "ehac.fa.us6.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

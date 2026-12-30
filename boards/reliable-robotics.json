@@ -1,0 +1,10 @@
+{
+ "company": "Reliable Robotics",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "reliable-robotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

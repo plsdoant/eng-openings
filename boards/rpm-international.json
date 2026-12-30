@@ -1,0 +1,10 @@
+{
+ "company": "RPM International",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "hcwx.fa.us2.oraclecloud.com/CX_3001",
+   "added": "2026-12-29"
+  }
+ ]
+}

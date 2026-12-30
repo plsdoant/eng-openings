@@ -1,0 +1,15 @@
+{
+ "company": "Echodyne",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "echodyneinternships",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "greenhouse",
+   "slug": "echodynecorp",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "NOV",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "egay.fa.us6.oraclecloud.com/CX_4001",
+   "added": "2026-12-29"
+  }
+ ]
+}

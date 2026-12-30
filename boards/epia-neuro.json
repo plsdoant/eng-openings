@@ -1,0 +1,10 @@
+{
+ "company": "Epia Neuro",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "epianeuro",
+   "added": "2026-12-29"
+  }
+ ]
+}

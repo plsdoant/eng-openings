@@ -1,0 +1,10 @@
+{
+ "company": "Multimatic",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "multimatic.wd10/MMEC",
+   "added": "2026-12-29"
+  }
+ ]
+}

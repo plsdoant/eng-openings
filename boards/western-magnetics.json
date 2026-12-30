@@ -1,0 +1,10 @@
+{
+ "company": "Western Magnetics",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "westmag",
+   "added": "2026-12-29"
+  }
+ ]
+}

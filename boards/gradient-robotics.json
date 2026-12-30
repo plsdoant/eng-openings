@@ -1,0 +1,10 @@
+{
+ "company": "Gradient Robotics",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "gradientrobotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Lightship RV",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "lightship",
+   "added": "2026-12-29"
+  }
+ ]
+}

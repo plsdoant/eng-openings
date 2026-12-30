@@ -1,0 +1,10 @@
+{
+ "company": "Ecolab",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "ecolab.wd1/Ecolab_External",
+   "added": "2026-12-29"
+  }
+ ]
+}

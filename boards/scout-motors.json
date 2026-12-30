@@ -1,0 +1,10 @@
+{
+ "company": "Scout Motors",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "scoutmotors",
+   "added": "2026-12-29"
+  }
+ ]
+}

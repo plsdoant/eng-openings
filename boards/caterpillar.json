@@ -1,0 +1,15 @@
+{
+ "company": "Caterpillar",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "cat.wd5/solarturbines",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "workday",
+   "slug": "cat.wd5/CaterpillarCareers",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Coco Robotics",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "cocodelivery",
+   "added": "2026-12-29"
+  }
+ ]
+}

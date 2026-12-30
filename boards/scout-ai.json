@@ -1,0 +1,10 @@
+{
+ "company": "Scout AI",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "scout-ai",
+   "added": "2026-12-29"
+  }
+ ]
+}

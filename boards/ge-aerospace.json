@@ -1,0 +1,10 @@
+{
+ "company": "GE Aerospace",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "geaerospace.wd5/GE_ExternalSite",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Mapei",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com/CX",
+   "added": "2026-12-29"
+  }
+ ]
+}

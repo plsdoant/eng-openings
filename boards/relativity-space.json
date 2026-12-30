@@ -1,0 +1,10 @@
+{
+ "company": "Relativity Space",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "relativity",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "GrayMatter Robotics",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "graymatter-robotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

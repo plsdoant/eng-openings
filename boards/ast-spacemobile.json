@@ -1,0 +1,10 @@
+{
+ "company": "AST SpaceMobile",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "astspacemobile",
+   "added": "2026-12-29"
+  }
+ ]
+}

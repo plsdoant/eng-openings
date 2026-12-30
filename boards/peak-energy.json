@@ -1,0 +1,10 @@
+{
+ "company": "Peak Energy",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "peakenergy",
+   "added": "2026-12-29"
+  }
+ ]
+}

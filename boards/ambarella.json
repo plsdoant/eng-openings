@@ -1,0 +1,10 @@
+{
+ "company": "Ambarella",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "ambarella.wd108/ambarella",
+   "added": "2026-12-29"
+  }
+ ]
+}

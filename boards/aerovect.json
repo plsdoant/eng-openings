@@ -1,0 +1,15 @@
+{
+ "company": "AeroVect",
+ "boards": [
+  {
+   "kind": "smartrecruiters",
+   "slug": "AeroVect",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "ashby",
+   "slug": "aerovect",
+   "added": "2026-12-29"
+  }
+ ]
+}

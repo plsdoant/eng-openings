@@ -1,0 +1,10 @@
+{
+ "company": "Diamond Foundry",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "diamondfoundry",
+   "added": "2026-12-29"
+  }
+ ]
+}

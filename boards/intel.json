@@ -1,0 +1,10 @@
+{
+ "company": "Intel",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "intel.wd1/External",
+   "added": "2026-12-29"
+  }
+ ]
+}

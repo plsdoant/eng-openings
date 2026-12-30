@@ -1,0 +1,10 @@
+{
+ "company": "Long Wall",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "longwall",
+   "added": "2026-12-29"
+  }
+ ]
+}

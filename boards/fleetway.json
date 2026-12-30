@@ -1,0 +1,10 @@
+{
+ "company": "Fleetway",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "hcpd.fa.ca2.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

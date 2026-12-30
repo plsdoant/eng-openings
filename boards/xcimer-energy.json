@@ -1,0 +1,10 @@
+{
+ "company": "Xcimer Energy",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "xcimer",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Duke Energy",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "dukeenergy.wd1/Search",
+   "added": "2026-12-29"
+  }
+ ]
+}

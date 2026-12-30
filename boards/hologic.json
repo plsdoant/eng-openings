@@ -1,0 +1,10 @@
+{
+ "company": "Hologic",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "ebwb.fa.us2.oraclecloud.com/CX",
+   "added": "2026-12-29"
+  }
+ ]
+}

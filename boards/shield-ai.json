@@ -1,0 +1,10 @@
+{
+ "company": "Shield AI",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "shield",
+   "added": "2026-12-29"
+  }
+ ]
+}

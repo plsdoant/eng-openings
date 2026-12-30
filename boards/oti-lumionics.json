@@ -1,0 +1,10 @@
+{
+ "company": "OTI Lumionics",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "otilumionics",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Rocket EMS",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "rocketems",
+   "added": "2026-12-29"
+  }
+ ]
+}

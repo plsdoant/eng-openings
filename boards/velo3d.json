@@ -1,0 +1,10 @@
+{
+ "company": "Velo3D",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "velo3d",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Antares Nuclear",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "Antares",
+   "added": "2026-12-29"
+  }
+ ]
+}

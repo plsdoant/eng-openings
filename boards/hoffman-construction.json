@@ -1,0 +1,10 @@
+{
+ "company": "Hoffman Construction",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "efsp.fa.us6.oraclecloud.com/CX",
+   "added": "2026-12-29"
+  }
+ ]
+}

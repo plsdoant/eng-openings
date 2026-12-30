@@ -1,0 +1,10 @@
+{
+ "company": "Trace Labs",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "tracelabs",
+   "added": "2026-12-29"
+  }
+ ]
+}

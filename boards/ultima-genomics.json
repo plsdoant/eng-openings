@@ -1,0 +1,10 @@
+{
+ "company": "Ultima Genomics",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "ultimagenomics",
+   "added": "2026-12-29"
+  }
+ ]
+}

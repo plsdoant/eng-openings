@@ -1,0 +1,15 @@
+{
+ "company": "HP Inc.",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "hp.wd5/ExternalCareerSite",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "workday",
+   "slug": "hp.wd5/EXTEU-AC-CareerSite",
+   "added": "2026-12-29"
+  }
+ ]
+}

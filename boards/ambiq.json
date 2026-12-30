@@ -1,0 +1,10 @@
+{
+ "company": "Ambiq",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "ambiqmicroinc",
+   "added": "2026-12-29"
+  }
+ ]
+}

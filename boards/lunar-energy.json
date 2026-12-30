@@ -1,0 +1,10 @@
+{
+ "company": "Lunar Energy",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "lunarenergy",
+   "added": "2026-12-29"
+  }
+ ]
+}

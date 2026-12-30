@@ -1,0 +1,10 @@
+{
+ "company": "Droyd Robotics",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "droyd",
+   "added": "2026-12-29"
+  }
+ ]
+}

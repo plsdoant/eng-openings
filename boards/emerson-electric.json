@@ -1,0 +1,10 @@
+{
+ "company": "Emerson Electric",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "hdjq.fa.us2.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

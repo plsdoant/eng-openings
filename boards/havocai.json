@@ -1,0 +1,10 @@
+{
+ "company": "HavocAI",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "havocai",
+   "added": "2026-12-29"
+  }
+ ]
+}

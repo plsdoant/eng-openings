@@ -1,0 +1,10 @@
+{
+ "company": "The Nuclear Company",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "thenuclearcompany",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "BlackSky",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "blacksky",
+   "added": "2026-12-29"
+  }
+ ]
+}

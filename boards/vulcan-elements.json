@@ -1,0 +1,10 @@
+{
+ "company": "Vulcan Elements",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "vulcanelements",
+   "added": "2026-12-29"
+  }
+ ]
+}

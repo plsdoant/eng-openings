@@ -1,0 +1,10 @@
+{
+ "company": "OLIX",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "olix",
+   "added": "2026-12-29"
+  }
+ ]
+}

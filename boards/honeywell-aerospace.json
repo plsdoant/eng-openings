@@ -1,0 +1,10 @@
+{
+ "company": "Honeywell Aerospace",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "icfcjb.fa.ocs.oraclecloud.com/Aerospace",
+   "added": "2026-12-29"
+  }
+ ]
+}

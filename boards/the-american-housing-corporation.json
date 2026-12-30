@@ -1,0 +1,10 @@
+{
+ "company": "The American Housing Corporation",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "american-housing",
+   "added": "2026-12-29"
+  }
+ ]
+}

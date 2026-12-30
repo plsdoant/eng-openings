@@ -1,0 +1,10 @@
+{
+ "company": "Ralliant",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "ibwujb.fa.ocs.oraclecloud.com/CX_1001",
+   "added": "2026-12-29"
+  }
+ ]
+}

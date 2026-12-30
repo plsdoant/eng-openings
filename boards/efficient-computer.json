@@ -1,0 +1,10 @@
+{
+ "company": "Efficient Computer",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "efficientcomputer",
+   "added": "2026-12-29"
+  }
+ ]
+}

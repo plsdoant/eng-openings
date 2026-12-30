@@ -1,0 +1,10 @@
+{
+ "company": "Human Computer Lab",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "human-computer-lab",
+   "added": "2026-12-29"
+  }
+ ]
+}

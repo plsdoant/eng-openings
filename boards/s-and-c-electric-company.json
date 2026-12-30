@@ -1,0 +1,10 @@
+{
+ "company": "S&C Electric Company",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "ejia.fa.us6.oraclecloud.com/CX_1001",
+   "added": "2026-12-29"
+  }
+ ]
+}

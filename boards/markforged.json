@@ -1,0 +1,10 @@
+{
+ "company": "Markforged",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "markforged",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "Air Products",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "airproducts.wd5/AP0001",
+   "added": "2026-12-29"
+  }
+ ]
+}

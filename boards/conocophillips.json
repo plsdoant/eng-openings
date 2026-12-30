@@ -1,0 +1,10 @@
+{
+ "company": "ConocoPhillips",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "conocophillips.wd1/External",
+   "added": "2026-12-29"
+  }
+ ]
+}

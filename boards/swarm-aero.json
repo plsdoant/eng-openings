@@ -1,0 +1,10 @@
+{
+ "company": "Swarm Aero",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "swarmaero",
+   "added": "2026-12-29"
+  }
+ ]
+}

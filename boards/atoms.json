@@ -1,0 +1,15 @@
+{
+ "company": "Atoms",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "cssmerge",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "greenhouse",
+   "slug": "atoms",
+   "added": "2026-12-29"
+  }
+ ]
+}

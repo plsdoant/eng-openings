@@ -1,0 +1,10 @@
+{
+ "company": "Base Power",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "base-power",
+   "added": "2026-12-29"
+  }
+ ]
+}

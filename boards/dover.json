@@ -1,0 +1,10 @@
+{
+ "company": "Dover",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "dover.wd103/Dover",
+   "added": "2026-12-29"
+  }
+ ]
+}

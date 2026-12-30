@@ -1,0 +1,10 @@
+{
+ "company": "Standard Aero",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "cva.fa.us1.oraclecloud.com/CX_3",
+   "added": "2026-12-29"
+  }
+ ]
+}

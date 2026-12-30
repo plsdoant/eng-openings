@@ -1,0 +1,10 @@
+{
+ "company": "Stantec",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "hdhl.fa.us6.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

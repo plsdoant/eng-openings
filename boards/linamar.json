@@ -1,0 +1,10 @@
+{
+ "company": "Linamar",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com/CX_3001",
+   "added": "2026-12-29"
+  }
+ ]
+}

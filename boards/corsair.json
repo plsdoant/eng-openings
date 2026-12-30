@@ -1,0 +1,10 @@
+{
+ "company": "Corsair",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "edix.fa.us2.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

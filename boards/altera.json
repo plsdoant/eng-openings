@@ -1,0 +1,10 @@
+{
+ "company": "Altera",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "altera.wd1/altera",
+   "added": "2026-12-29"
+  }
+ ]
+}

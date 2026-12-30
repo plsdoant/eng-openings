@@ -1,0 +1,10 @@
+{
+ "company": "Triumph",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "triumph-arcade",
+   "added": "2026-12-29"
+  }
+ ]
+}

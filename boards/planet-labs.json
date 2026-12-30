@@ -1,0 +1,10 @@
+{
+ "company": "Planet Labs",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "planetlabs",
+   "added": "2026-12-29"
+  }
+ ]
+}

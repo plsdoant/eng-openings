@@ -1,0 +1,10 @@
+{
+ "company": "Skyways",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "skyways",
+   "added": "2026-12-29"
+  }
+ ]
+}

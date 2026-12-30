@@ -1,0 +1,10 @@
+{
+ "company": "Garrett Motion",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "ehth.fa.em2.oraclecloud.com/CX_2001",
+   "added": "2026-12-29"
+  }
+ ]
+}

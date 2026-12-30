@@ -1,0 +1,10 @@
+{
+ "company": "Electra",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "electraaero",
+   "added": "2026-12-29"
+  }
+ ]
+}

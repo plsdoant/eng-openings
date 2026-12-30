@@ -1,0 +1,70 @@
+{
+  "how_to_edit": [
+    "This is the only place that decides which titles count, and the only place the groups of roles are named. The website reads the names from here when it is built.",
+    "Matching ignores case and starts at the start of a word: 'fluid' matches fluids, 'cad ' with a space at the end matches only the whole word. Hyphens inside a title count as word breaks.",
+    "A title belongs to the first family with a word in it, so order matters. To add a family (electrical, say), add a block with a key, label, filter and words, and take its words out of the exclude lists.",
+    "'exclude' always rejects. 'exclude_unless_core' rejects unless the title also has a 'core' word, so 'Mechanical/Electrical Engineering Intern' stays and 'Electrical Engineering Intern' goes.",
+    "'plain_engineering' covers titles that say only 'Engineering Intern', and only on the boards it lists, because at a software company that means software.",
+    "'product_development' covers 'Product Development Intern', which is engineering at SharkNinja and marketing at a cosmetics or insurance company. It counts if the title also says engineer or engineering, or if the company is on its list.",
+    "Try a title: python3 filters.py \"Process Engineer Co-op\" \"Boise, ID\""
+  ],
+  "families": [
+    {
+      "key": "mechanical",
+      "label": "Mechanical",
+      "filter": "mechanical roles",
+      "words": ["mechanical", "mechatronic", "electro-mechanical", "thermal", "hvac", "fluid", "turbomachinery", "turbine", "combustion", "fea ", "cfd", "structures", "mech eng", "structural analysis", "structural dynamics"]
+    },
+    {
+      "key": "design",
+      "label": "Design",
+      "filter": "design roles",
+      "words": ["design engineer", "product design eng", "mechanical design", "industrial design", "product development eng", "npi ", "r&d engineer", "cad ", "cad/", "solidworks", "drafter", "design assurance", "tooling design"]
+    },
+    {
+      "key": "manufacturing",
+      "label": "Manufacturing",
+      "filter": "manufacturing roles",
+      "words": ["manufacturing", "industrial engineer", "industrialization", "process engineer", "process development eng", "production engineer", "continuous improvement", "tooling", "machining", "machinist", "cnc", "welding", "weld eng", "additive", "fabrication", "assembly engineer", "packaging engineer", "plant engineer", "equipment engineer", "maintenance engineer", "facilities engineer", "controls engineer", "automation engineer"]
+    },
+    {
+      "key": "quality_test",
+      "label": "Quality and test",
+      "filter": "quality and test roles",
+      "words": ["quality engineer", "quality intern", "quality systems", "supplier quality", "test engineer", "validation engineer", "reliability engineer", "failure analysis", "metrology", "hardware test", "integration & test", "integration and test", "integration, and test"]
+    },
+    {
+      "key": "hardware_robotics",
+      "label": "Hardware, robotics",
+      "filter": "hardware and robotics roles",
+      "words": ["hardware engineer", "hardware intern", "hardware co-op", "hardware design", "hardware development", "hardware reliability", "hardware systems", "hardware product", "robotics engineer", "robotics hardware", "battery", "powertrain"]
+    },
+    {
+      "key": "aerospace_vehicle",
+      "label": "Aerospace, vehicle",
+      "filter": "aerospace and vehicle roles",
+      "words": ["aerospace eng", "aerospace intern", "propulsion", "aerodynamic", "aeronautic", "aerostructure", "flight test", "vehicle engineer", "vehicle integration", "vehicle dynamics", "chassis", "automotive engineer"]
+    },
+    {
+      "key": "materials",
+      "label": "Materials",
+      "filter": "materials roles",
+      "words": ["materials engineer", "materials intern", "materials & process", "materials and process", "materials science", "metallurg", "composite", "polymer"]
+    }
+  ],
+  "product_development": {
+    "family": "design",
+    "words": ["product development"],
+    "companies": ["Acushnet", "Becton Dickinson", "BD", "Black & Decker", "Bose", "Brooks Running", "Cannondale", "Cooper Standard", "Cricut", "Dorman Products", "Dyson", "Formlabs", "Fortune Brands", "GE Appliances", "Generac", "Graco", "Hasbro", "HexArmor", "Hubbell", "Hydro Flask", "iRobot", "John Deere", "Kohler", "Lasko Products", "Legrand", "Mattel", "Milwaukee Tool", "Moen", "Oshkosh", "Oura", "Peloton", "Pella", "PetSafe Brands", "Rogue Fitness", "SharkNinja", "Specialized", "Stanley Black & Decker", "Stryker", "TaylorMade Golf", "The Toro Company", "Techtronic Industries", "Traeger", "Trek", "Watlow", "Watts Water Technologies", "Whirlpool", "Whoop", "Worthington Enterprises", "Yeti", "Zurn Elkay Water Solutions"]
+  },
+  "plain_engineering": {
+    "key": "general",
+    "label": "General",
+    "filter": "general engineering roles",
+    "title": "^(?:20\\d\\d|spring|summer|fall|winter|autumn|undergraduate|student|college|january|may|june|august|september|december|program|opportunit(?:y|ies)|on-?site|full[- ]time|part[- ]time|and|[\\W_\\d])*(?:engineering|engineer)(?:20\\d\\d|spring|summer|fall|winter|autumn|undergraduate|student|college|january|may|june|august|september|december|program|opportunit(?:y|ies)|on-?site|full[- ]time|part[- ]time|and|[\\W_\\d])*(?:intern(?:ship)?s?|co-?ops?)(?:/(?:intern(?:ship)?|co-?op))?(?:20\\d\\d|spring|summer|fall|winter|autumn|undergraduate|student|college|january|may|june|august|september|december|program|opportunit(?:y|ies)|on-?site|full[- ]time|part[- ]time|and|[\\W_\\d])*$",
+    "boards": ["ashby/reviserobotics", "ashby/westmag", "greenhouse/castelioncorporation", "greenhouse/deeplocal", "greenhouse/divergent", "greenhouse/machindustries", "greenhouse/salientmotion", "greenhouse/spacex", "greenhouse/usconec", "greenhouse/vulcanelements", "lever/diamondfoundry", "smartrecruiters/Continental", "smartrecruiters/SmithsGroup2", "smartrecruiters/Wabtec", "workday/andersen.wd12/Andersen_External_Career_Site", "workday/menasha.wd12/menashacorp", "workday/tranetechnologies.wd12/Trane_Technologies_Careers", "workday/ttmtech.wd5/jobs"]
+  },
+  "core": ["mechanical", "manufacturing engineer", "industrial engineer"],
+  "exclude": ["phd", "high school", "air quality", "water quality", "data quality", "hr ", "ph.d", "principal", "manager", "graduate student", "machine learning", "data scien", "deep learning", "ai engineer", "ai/ml", "ai automation", "ai &", "full stack", "full-stack", "backend", "devops", "cyber", "site reliability", "test automation", "automation test", "information technology", "asic", "fpga", "rtl", "vlsi", "dft", "analog", "mixed signal", "mixed-signal", "ic design", "rfic", "digital design", "digital ic", "physical design", "circuit", "soc ", "ic layout", "layout engineer", "ic validation", "design verification", "verification engineer", "post-silicon", "silicon design", "standard cell", "memory design", "chip design", "serdes", "cpu", "gpu", "memory", "jet propulsion lab", "graphic", "ux", "ui/", "user experience", "user interface", "web design", "visual design", "motion design", "game ", "fashion", "apparel", "footwear", "interior ", "instructional", "learning design", "landscape", "architect", "experience design", "content design", "store design", "bridge ", "roadway", "highway", "geotechnical", "transportation eng", "marketing", "finance", "accounting", "human resources", "recruiter", "recruitment", "talent acq", "legal", "buyer", "communications", "nurs", "pharmac", "clinical"],
+  "exclude_unless_core": ["software", "firmware", "embedded", "electrical design", "electrical engineer", "electrical test", "electrical validation", "electronic design", "electronics design", "network", "cloud", "civil", "construction", "water resources", "wastewater", "substation", "transmission", "business", "procurement", "consult", "analyst", "sales", "data engineer"]
+}

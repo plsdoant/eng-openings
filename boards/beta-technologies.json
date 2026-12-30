@@ -1,0 +1,15 @@
+{
+ "company": "Beta Technologies",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "summer2027",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "greenhouse",
+   "slug": "betatechnologiesinc",
+   "added": "2026-12-29"
+  }
+ ]
+}

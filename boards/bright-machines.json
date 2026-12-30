@@ -1,0 +1,10 @@
+{
+ "company": "Bright Machines",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "brightmachines",
+   "added": "2026-12-29"
+  }
+ ]
+}

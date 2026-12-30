@@ -1,0 +1,10 @@
+{
+ "company": "AirCapture",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "aircapture",
+   "added": "2026-12-29"
+  }
+ ]
+}

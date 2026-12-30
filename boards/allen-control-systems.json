@@ -1,0 +1,10 @@
+{
+ "company": "Allen Control Systems",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "allen-control-systems",
+   "added": "2026-12-29"
+  }
+ ]
+}

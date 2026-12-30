@@ -1,0 +1,15 @@
+{
+ "company": "GE Vernova",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "gevernova.wd5/Vernova_ExternalSite",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "workday",
+   "slug": "gevernova.wd5/only_confidential_executive_recruiting",
+   "added": "2026-12-29"
+  }
+ ]
+}

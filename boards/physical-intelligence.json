@@ -1,0 +1,10 @@
+{
+ "company": "Physical Intelligence",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "physicalintelligence",
+   "added": "2026-12-29"
+  }
+ ]
+}

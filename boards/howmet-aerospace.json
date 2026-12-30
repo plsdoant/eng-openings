@@ -1,0 +1,10 @@
+{
+ "company": "Howmet Aerospace",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "fa-exty-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

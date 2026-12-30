@@ -1,0 +1,10 @@
+{
+ "company": "Parallel Systems",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "parallel",
+   "added": "2026-12-29"
+  }
+ ]
+}

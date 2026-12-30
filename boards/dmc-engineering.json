@@ -1,0 +1,10 @@
+{
+ "company": "DMC Engineering",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "dmcengineering_campus",
+   "added": "2026-12-29"
+  }
+ ]
+}

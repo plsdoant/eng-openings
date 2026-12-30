@@ -1,0 +1,10 @@
+{
+ "company": "Factorial Energy",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "factorialenergy",
+   "added": "2026-12-29"
+  }
+ ]
+}

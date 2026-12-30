@@ -1,0 +1,10 @@
+{
+ "company": "Western Aircraft",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "westair",
+   "added": "2026-12-29"
+  }
+ ]
+}

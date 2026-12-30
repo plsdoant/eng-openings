@@ -1,0 +1,10 @@
+{
+ "company": "LG Electronics",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "lgelectronics",
+   "added": "2026-12-29"
+  }
+ ]
+}

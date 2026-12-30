@@ -1,0 +1,15 @@
+{
+ "company": "SK hynix",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "skhynixmemorysolutionsamericainc",
+   "added": "2026-12-29"
+  },
+  {
+   "kind": "greenhouse",
+   "slug": "skhynixamerica",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "BRINC Drones",
+ "boards": [
+  {
+   "kind": "ashby",
+   "slug": "brinc",
+   "added": "2026-12-29"
+  }
+ ]
+}

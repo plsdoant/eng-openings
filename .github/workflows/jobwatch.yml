@@ -1,0 +1,45 @@
+name: job watch
+
+# cron-job.org starts this every 15 minutes. It has no schedule of its own on
+# purpose: GitHub turns off scheduled workflows in a public repository after 60
+# days without activity, and a workflow that is off can't be started by
+# cron-job.org either. The backup schedule is in backup.yml.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jobwatch
+  cancel-in-progress: false   # never run two at once, or it would double-post
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - name: Check that Supabase is set up
+        if: ${{ env.SUPABASE_URL == '' || env.SUPABASE_SERVICE_ROLE_KEY == '' }}
+        run: |
+          echo "::error::Add the secrets SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. Without them the bot can't remember what it posted."
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main           # latest code, even if this run waited behind another
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Poll for new listings
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_URL_ATS: ${{ secrets.WEBHOOK_URL_ATS }}
+          WEBHOOK_KIND: discord
+          SITE_DAYS: ${{ vars.SITE_DAYS }}   # a repository variable; 60 when there is none
+        run: python job_bot.py

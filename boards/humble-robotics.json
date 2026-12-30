@@ -1,0 +1,10 @@
+{
+ "company": "Humble Robotics",
+ "boards": [
+  {
+   "kind": "lever",
+   "slug": "humble-robotics",
+   "added": "2026-12-29"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "company": "RTX",
+ "boards": [
+  {
+   "kind": "workday",
+   "slug": "globalhr.wd5/rec_rtx_ext_gateway",
+   "added": "2026-12-29"
+  }
+ ]
+}

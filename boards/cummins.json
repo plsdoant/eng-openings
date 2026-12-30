@@ -1,0 +1,10 @@
+{
+ "company": "Cummins",
+ "boards": [
+  {
+   "kind": "oracle",
+   "slug": "fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
+   "added": "2026-12-29"
+  }
+ ]
+}

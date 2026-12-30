@@ -1,0 +1,35 @@
+"use client";
+
+import React from "react";
+import { APPLICATION_STATUSES, type ApplicationStatus } from "@/lib/types";
+import { Mark } from "../Art";
+import { WordSelect } from "../controls";
+
+const OPTIONS = APPLICATION_STATUSES.map((s): [string, string] => [s, s]);
+
+/** An application's status, changed in place. */
+export function StatusSelect({
+  value,
+  label,
+  disabled,
+  onChange,
+}: {
+  value: ApplicationStatus;
+  label: string;
+  disabled?: boolean;
+  onChange: (s: ApplicationStatus) => void;
+}) {
+  return (
+    <WordSelect
+      className="status"
+      label={label}
+      value={value}
+      disabled={disabled}
+      options={OPTIONS}
+      onChange={(s) => onChange(s as ApplicationStatus)}
+    >
+      <Mark status={value} />
+      <span className="status-word">{value}</span>
+    </WordSelect>
+  );
+}

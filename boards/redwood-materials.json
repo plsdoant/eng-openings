@@ -1,0 +1,10 @@
+{
+ "company": "Redwood Materials",
+ "boards": [
+  {
+   "kind": "greenhouse",
+   "slug": "redwoodmaterials",
+   "added": "2026-12-29"
+  }
+ ]
+}
