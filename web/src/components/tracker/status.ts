@@ -3,6 +3,16 @@ import type { Application, ApplicationStatus } from "@/lib/types";
 export const CLOSED: ApplicationStatus[] = ["No response", "Rejected", "Withdrawn"];
 export const isClosed = (a: Pick<Application, "status">) => CLOSED.includes(a.status);
 
+/** Something is wanted from the owner. */
+export const PRESSING: ApplicationStatus[] = ["Assessment", "Interviewing", "Offer"];
+
+export type Sort = "updated" | "applied" | "company";
+export const SORTS: [Sort, string][] = [
+  ["updated", "Last updated first"],
+  ["applied", "Last applied first"],
+  ["company", "Company, A to Z"],
+];
+
 export type Filter = "active" | "all" | ApplicationStatus;
 
 const DAY = 864e5;

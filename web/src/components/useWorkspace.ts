@@ -12,6 +12,7 @@ import type {
 } from "@/lib/types";
 import { companyKey, todayISO } from "@/lib/utils";
 import { guestFetch, isGuest } from "./guest";
+import { isSimple } from "./hooks";
 import { plural } from "./words";
 
 export interface ToastAction {
@@ -41,6 +42,8 @@ export interface NewApplication {
 
 const NETWORK_ERROR = "Can't reach the server.";
 const AT_ONCE = 5;
+/** Where a job is when it isn't passed on. */
+const where = () => (isSimple() ? "list" : "belt");
 
 /** Fetch JSON without ever throwing, so no failed action goes unreported. */
 export async function requestJson(
@@ -244,7 +247,7 @@ export function useWorkspace() {
       back.forget();
       say("Undone.");
     } else if (undo)
-      say(many ? `${plural(list.length, "job")} are back on the belt.` : `${list[0].company} is back on the belt.`, [back]);
+      say(many ? `${plural(list.length, "job")} are back on the ${where()}.` : `${list[0].company} is back on the ${where()}.`, [back]);
     else
       say(many ? `Passed on ${list.length}${from ? ` from ${from}` : ""}.` : `Passed on ${list[0].company}.`, [back]);
 
@@ -274,7 +277,7 @@ export function useWorkspace() {
     say(
       (undo
         ? `Couldn't bring back ${what}.`
-        : `Couldn't save that, so ${what} ${all.length === 1 ? "is" : "are"} back on the belt.`) + signedOut(reason),
+        : `Couldn't save that, so ${what} ${all.length === 1 ? "is" : "are"} back on the ${where()}.`) + signedOut(reason),
       [{ label: "Try again", run: () => dismiss(all, undo, many ? from : undefined) }],
       true
     );

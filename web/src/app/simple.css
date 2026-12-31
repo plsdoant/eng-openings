@@ -1,0 +1,568 @@
+/* The simple view: words in rows. Every rule but the toggle's own hangs on the
+   attribute that layout.tsx sets, so the belt can't be affected. */
+
+/* The toggle, in both views ------------------------------------------------ */
+
+.look {
+  display: inline-grid;
+  justify-items: end;
+  white-space: nowrap;
+}
+.look > span {
+  grid-area: 1 / 1;
+}
+.look .to-belt,
+html[data-look="simple"] .look .to-simple {
+  visibility: hidden;
+}
+html[data-look="simple"] .look .to-belt {
+  visibility: visible;
+}
+:is(.wordmark, .top-end) {
+  white-space: nowrap;
+}
+.foot-signout {
+  display: none;
+}
+/* The toggle takes the room that this word had. */
+@media (max-width: 899px) {
+  .top-end .checked {
+    display: none;
+  }
+}
+@media (max-width: 799px) {
+  .top-end {
+    gap: 16px;
+  }
+  /* Still part of the button's name. */
+  .look-view {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .top-signout {
+    display: none;
+  }
+  .foot-signout {
+    display: block;
+    padding-top: 12px;
+    overflow-wrap: anywhere;
+  }
+  .foot-signout button {
+    min-height: 44px;
+  }
+}
+/* A window at half a laptop's width, or zoomed to 200%. */
+@media (min-width: 640px) and (max-width: 719px) {
+  .top {
+    gap: 20px;
+  }
+  .top nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .top-end {
+    gap: 12px;
+  }
+}
+@media (max-width: 359px) {
+  .top-end {
+    gap: 8px;
+  }
+  /* A visitor's header has Sign in as well, and that matters more. */
+  .top-end:has(> a) > button:first-child {
+    display: none;
+  }
+}
+
+/* Type and fields ----------------------------------------------------------- */
+
+/* Four sizes: the page's own for the headline, 18, 16, and 14 for what matters
+   least. */
+html[data-look="simple"] :is(main:not(.login), .toast, .notice) {
+  --small: 14px;
+  --body: 16px;
+  --title: 18px;
+  --head: 18px;
+  font-size: var(--body);
+  line-height: 22px;
+}
+html[data-look="simple"] :is(select.field, main:not(.login) input) {
+  min-height: 36px;
+}
+html[data-look="simple"] select.field {
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 6px 8px;
+  max-width: 100%;
+}
+@media (hover: hover) {
+  html[data-look="simple"] :is(select.field, main:not(.login) input):hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+}
+html[data-look="simple"] input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--ink);
+}
+html[data-look="simple"] .views button {
+  color: var(--ink);
+}
+html[data-look="simple"] .toast {
+  left: max(24px, calc(50vw - 612px));
+  right: auto;
+}
+
+/* The machine without its machinery: loading, and a failed load. This is what
+   the server sends too, so it has to be right before any script runs. */
+html[data-look="simple"] :is(.machine, .feed) {
+  display: block;
+  max-width: none;
+}
+html[data-look="simple"] .hood.alone {
+  background: none;
+  color: var(--ink);
+  border: 0;
+  margin: 0;
+  padding: 18px 0 8px;
+}
+html[data-look="simple"] .belt.bare {
+  background: none;
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  height: auto;
+  min-height: 0;
+}
+html[data-look="simple"] .belt.bare > :is(p, .button) {
+  margin-left: 0;
+}
+html[data-look="simple"] .on-belt {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+html[data-look="simple"] :is(.belt-foot, .trough, .curtain, .parted, .weeks, .mark, .login-belt) {
+  display: none;
+}
+html[data-look="simple"] .belt::before {
+  display: none;
+}
+html[data-look="simple"] .belt :focus-visible {
+  outline-color: var(--ink);
+}
+html[data-look="simple"] .login {
+  grid-template-columns: minmax(300px, 380px);
+}
+
+/* Feed: heading and filters -------------------------------------------------- */
+
+html[data-look="simple"] .simple-head {
+  padding-top: 18px;
+}
+html[data-look="simple"] .simple-head .views {
+  margin-top: 8px;
+}
+html[data-look="simple"] .simple-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 12px;
+}
+html[data-look="simple"] .simple-tools > [type="search"] {
+  width: 320px;
+}
+html[data-look="simple"] .simple-tools > .link {
+  min-height: 36px;
+  margin-block: 0;
+}
+html[data-look="simple"] .simple-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px 20px;
+}
+html[data-look="simple"] .simple-head > .simple-filters {
+  margin-top: 16px;
+}
+html[data-look="simple"] .simple-filters .field {
+  width: 100%;
+}
+html[data-look="simple"] .simple-filters fieldset {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+html[data-look="simple"] .simple-filters legend {
+  float: left;
+  padding: 0;
+  line-height: 36px;
+  color: var(--muted);
+}
+html[data-look="simple"] .simple-filters fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--ink);
+}
+html[data-look="simple"] .filters-on {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 12px;
+}
+
+/* Feed: days and jobs --------------------------------------------------------- */
+
+html[data-look="simple"] .simple-day {
+  margin-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+/* UNDER_DATE in FeedView counts on this height. */
+html[data-look="simple"] .simple-date {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  background: var(--bg);
+  white-space: nowrap;
+}
+html[data-look="simple"] .simple-date button {
+  min-height: 44px;
+  margin-block: 0;
+}
+@media (hover: hover) {
+  html[data-look="simple"] .simple-date h2 button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+html[data-look="simple"] .simple-date > span,
+html[data-look="simple"] .simple-old {
+  color: var(--muted);
+}
+html[data-look="simple"] .simple-old {
+  margin-top: 36px;
+}
+
+/* Passed has no days, so no line above it. */
+html[data-look="simple"] .feed > ul {
+  margin-top: 16px;
+}
+html[data-look="simple"] .simple-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 210px 172px;
+  gap: 0 20px;
+  align-items: baseline;
+  padding-block: 7px;
+  overflow-wrap: anywhere;
+}
+html[data-look="simple"] .simple-row h3 {
+  font-size: var(--title);
+  line-height: 22px;
+}
+html[data-look="simple"] .simple-row h3 button {
+  display: block; /* so the row lines up on its first line */
+  text-wrap: pretty;
+}
+/* The whole row opens the job. */
+html[data-look="simple"] .simple-row:not([data-open]) h3 button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+html[data-look="simple"] .simple-row[data-sel] .row-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  html[data-look="simple"] .simple-row h3 button:hover .row-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+html[data-look="simple"] .simple-row[data-off] :is(.row-title, .row-company, .row-facts b) {
+  color: var(--muted);
+}
+html[data-look="simple"] .says {
+  display: inline-block;
+  font-size: var(--body);
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+html[data-look="simple"] h3 :is(.says, .row-title) {
+  margin-right: 10px;
+}
+html[data-look="simple"] h3 button > :last-child {
+  margin-right: 0;
+}
+html[data-look="simple"] .says.is-new {
+  color: var(--green);
+  font-weight: 600;
+}
+html.dark[data-look="simple"] .says.is-new {
+  color: #6cc48f;
+}
+html[data-look="simple"] .row-acts {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html[data-look="simple"] .row-acts > * {
+  pointer-events: auto;
+}
+/* Leaves the place of Pass empty, so a run of passes can't land on it. */
+html[data-look="simple"] .row-acts [data-track] {
+  margin-right: 44px;
+}
+/* As tall as the row, so a run of passes needs no aim. */
+html[data-look="simple"] .row-pass {
+  position: relative;
+}
+html[data-look="simple"] .row-pass::after {
+  content: "";
+  position: absolute;
+  inset: -4px -10px;
+}
+@media (hover: hover) {
+  html[data-look="simple"] .simple-row:not(:hover, :focus-within, [data-sel]) .at-need {
+    opacity: 0;
+  }
+  /* A line under every one would be a column of dashes. */
+  html[data-look="simple"] .simple-row:not(:hover, :focus-within, [data-sel]) .row-pass {
+    text-decoration-color: transparent;
+  }
+}
+
+/* An open job, under its title */
+html[data-look="simple"] .simple-row .slip {
+  grid-column: 2 / -1;
+  max-width: 600px;
+  padding: 2px 0 18px;
+}
+html[data-look="simple"] .simple-row .slip dl div {
+  grid-template-columns: 108px minmax(0, 1fr);
+  padding-block: 3px;
+  border: 0;
+}
+
+@media (max-width: 999px) {
+  html[data-look="simple"] .simple-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html[data-look="simple"] .simple-row .row-acts {
+    grid-area: 1 / 2;
+  }
+  html[data-look="simple"] .simple-row .row-facts {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+  html[data-look="simple"] .simple-row .slip {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Nothing to sort */
+html[data-look="simple"] .simple-none {
+  max-width: 64ch;
+  padding-top: 24px;
+}
+html[data-look="simple"] .simple-none > .link {
+  margin: 8px 14px 0 0;
+}
+
+/* Tracker --------------------------------------------------------------------- */
+
+html[data-look="simple"] .t-head .button {
+  white-space: nowrap;
+}
+html[data-look="simple"] .simple-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+html[data-look="simple"] .simple-status select {
+  field-sizing: content; /* as wide as the choice, where that's supported */
+}
+html[data-look="simple"] .simple-status select[data-on] {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+html[data-look="simple"] .tracker .simple-tools {
+  margin-bottom: 12px;
+}
+html[data-look="simple"] .tracker .simple-tools > [type="search"] {
+  width: 260px;
+}
+html[data-look="simple"] .dates {
+  display: flex;
+  gap: 8px;
+}
+html[data-look="simple"] .simple-tools .dates label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+html[data-look="simple"] .simple-tools .dates input {
+  width: 148px;
+}
+html[data-look="simple"] .status.pressing {
+  font-weight: 600;
+}
+html[data-look="simple"] .status.closed {
+  color: var(--muted);
+}
+html[data-look="simple"] tr.app .status {
+  top: 0;
+}
+html[data-look="simple"] .t-links {
+  white-space: nowrap;
+}
+html[data-look="simple"] .history li {
+  display: block;
+}
+html[data-look="simple"] .history li::before {
+  display: none;
+}
+
+/* Companies ------------------------------------------------------------------- */
+
+/* The words a screen reader already had, in place of the packages. */
+html[data-look="simple"] .kinds .small {
+  display: none;
+}
+html[data-look="simple"] .companies .kinds > span {
+  gap: 4px;
+}
+html[data-look="simple"] .companies .kinds .sr {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+html[data-look="simple"] .note.strap {
+  border: 0;
+  padding: 0;
+}
+
+@media (max-width: 767px) {
+  /* Both links are in the panel too, and the role needs the room. */
+  html[data-look="simple"] .tracker table .t-links,
+  html[data-look="simple"] .tracker th:last-child {
+    display: none;
+  }
+}
+
+/* Phones ------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  html[data-look="simple"] .site[data-tab="feed"] main {
+    padding-inline: 16px;
+  }
+  html[data-look="simple"] .feed .foot-credit {
+    padding-inline: 0;
+  }
+  html[data-look="simple"] :is(.simple-head, .hood.alone) {
+    padding-top: 8px;
+  }
+  html[data-look="simple"] .views button {
+    min-height: 44px;
+  }
+  html[data-look="simple"] .simple-head .views {
+    margin-top: 0;
+  }
+  html[data-look="simple"] .simple-status {
+    gap: 0 14px;
+  }
+  html[data-look="simple"] .simple-status .views {
+    display: contents;
+  }
+  html[data-look="simple"] .app-list .status {
+    margin-left: 0;
+  }
+  html[data-look="simple"] .app-list li > div {
+    align-items: center;
+  }
+  html[data-look="simple"] .app-list .t-links .link:last-child {
+    margin-right: 0;
+  }
+  html[data-look="simple"] .views [aria-pressed="true"] {
+    box-shadow: inset 0 -2px 0 var(--ink);
+  }
+  html[data-look="simple"] :is(select.field, main:not(.login) input:not([type="checkbox"])) {
+    min-height: 44px;
+  }
+  html[data-look="simple"] :is(.simple-tools, .tracker .simple-tools) > [type="search"] {
+    flex: 1;
+    width: auto;
+    min-width: 160px;
+  }
+  html[data-look="simple"] .simple-tools > .link {
+    min-height: 44px;
+  }
+  html[data-look="simple"] .filters-on .link {
+    min-height: 32px;
+  }
+  html[data-look="simple"] .simple-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  html[data-look="simple"] .simple-filters .dates {
+    display: contents;
+  }
+  html[data-look="simple"] .simple-filters .across {
+    grid-column: 1 / -1;
+  }
+  html[data-look="simple"] .simple-date {
+    gap: 12px;
+  }
+  html[data-look="simple"] .row-pass::after {
+    inset: -10px -12px;
+  }
+  html[data-look="simple"] .toast {
+    left: 12px;
+    right: 12px;
+  }
+}
+
+@media (min-width: 640px) {
+  html[data-look="simple"] th {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 359px) {
+  html[data-look="simple"] .simple-date > span {
+    display: none;
+  }
+  html[data-look="simple"] .c-acts .link {
+    margin-left: 8px;
+  }
+}

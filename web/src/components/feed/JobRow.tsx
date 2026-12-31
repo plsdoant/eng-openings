@@ -7,7 +7,7 @@ import { JobDetail, type JobActions } from "./JobDetail";
 import type { Item, KnownJob } from "./model";
 
 /** The one work rule worth reading before the job is opened. */
-function limit({ job }: Item): string {
+export function limit({ job }: Item): string {
   const d = job.details;
   if (d?.citizenship === "citizen") return "US citizens only";
   if (d?.citizenship === "person") return "US persons only";

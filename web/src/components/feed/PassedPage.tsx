@@ -33,6 +33,43 @@ function Bin({ list }: { list: Item[] }) {
   );
 }
 
+export interface Hidden {
+  key: string;
+  name: string;
+  jobs: number;
+}
+
+export function HiddenFrom({
+  hidden,
+  configured,
+  onUnhide,
+}: {
+  hidden: Hidden[];
+  configured: boolean;
+  onUnhide: (key: string, name: string) => void;
+}) {
+  if (!hidden.length) return null;
+  return (
+    <section className="hidden-from">
+      <h2>From companies you hid</h2>
+      <ul className="passed">
+        {hidden.map((c) => (
+          <li key={c.key}>
+            <div>
+              <b>{c.name}</b>, {plural(c.jobs, "open job")}
+            </div>
+            {configured && (
+              <button type="button" className="link" aria-label={`Stop hiding ${c.name}`} onClick={() => onUnhide(c.key, c.name)}>
+                Stop hiding
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** What was passed on, latest first, then the companies whose jobs are hidden. */
 export function PassedPage({
   headline,
@@ -50,7 +87,7 @@ export function PassedPage({
 }: {
   headline: string;
   items: Item[];
-  hidden: { key: string; name: string; jobs: number }[];
+  hidden: Hidden[];
   selectedId: string | null;
   openId: string | null;
   busyId: string | null;
@@ -102,25 +139,7 @@ export function PassedPage({
           );
         })}
       </ul>
-      {hidden.length > 0 && (
-        <section className="hidden-from">
-          <h2>From companies you hid</h2>
-          <ul className="passed">
-            {hidden.map((c) => (
-              <li key={c.key}>
-                <div>
-                  <b>{c.name}</b>, {plural(c.jobs, "open job")}
-                </div>
-                {configured && (
-                  <button type="button" className="link" aria-label={`Stop hiding ${c.name}`} onClick={() => onUnhide(c.key, c.name)}>
-                    Stop hiding
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <HiddenFrom hidden={hidden} configured={configured} onUnhide={onUnhide} />
     </div>
   );
 }

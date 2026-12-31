@@ -254,8 +254,37 @@ class WholeRun(unittest.TestCase):
             self.listed = [job(n=1, id="gh-deere-1"), job("CAD Intern", n=2, id="gh-other-2")]
             self.run_bot()
             self.listed, self.failed = [], {"gh-deere-"}
-            self.run_bot()
+            for _ in range(job_bot.MISSES_TO_CLOSE - 1):
+                self.run_bot()
+                self.assertEqual({j["id"] for j in self.site()}, {"gh-deere-1", "gh-other-2"})
+            self.run_bot()                          # the third time it isn't there
             self.assertEqual([j["id"] for j in self.site()], ["gh-deere-1"])
+
+    def test_a_job_back_after_two_misses_starts_over(self):
+        with self.relative():
+            here = [job(n=1, id="gh-deere-1")]
+            for listed in (here, [], [], here, [], []):
+                self.listed = listed
+                self.run_bot()
+            self.assertEqual([j["misses"] for j in self.site()], [2])
+            self.listed = [{**here[0], "active": False}]        # and this is certain
+            self.run_bot()
+            self.assertEqual(self.site(), [])
+
+    def test_a_repost_keeps_its_id_and_date(self):
+        with self.relative():
+            self.listed = [feed(id="jr-1", age=10)]
+            self.run_bot()
+            [was] = self.site()
+            self.listed = [feed(id="jr-2", age=0, title="Intern, Manufacturing Engineering Program - Moline, IL")]
+            self.assertEqual(self.run_bot(), (0, []))
+            [now] = self.site()
+            self.assertEqual((now["id"], now["posted"], now["first_seen"]), ("jr-1", was["posted"], was["first_seen"]))
+            self.assertGreater(now["reposted"], was["posted"])
+            self.assertLessEqual({"jr-1", "jr-2"}, set(now["seen_keys"]))
+            self.listed = [feed(id="jr-3", age=0, place="Decatur, IL")]     # another plant is another job
+            self.assertEqual(self.run_bot(), (0, ["Manufacturing Engineering Intern"]))
+            self.assertEqual({j["id"] for j in self.site()}, {"jr-1", "jr-3"})
 
     def test_first_look_at_a_board_and_old_jobs_do_not_alert(self):
         with self.relative():
@@ -277,14 +306,14 @@ class WholeRun(unittest.TestCase):
         self.assertEqual([scanned[k] for k in ("boards", "answered", "unanswered", "waiting")], [4, 1, 1, 2])
 
     def test_what_a_missing_listing_means(self):
-        may = lambda source, *ids, failed=(), ended=(): job_bot._may_be_open(
+        why = lambda source, *ids, failed=(), ended=(): job_bot._why_gone(
             {"id": ids[0], "source": source, "seen_keys": list(ids)}, set(failed), set(ended))
-        self.assertTrue(may("jobright", "jr-1"))                            # the table is only so long
-        self.assertFalse(may("jobright", "jr-1", "abc", ended=["abc"]))     # Simplify says it closed
-        self.assertFalse(may("coawp", "cw-1"))
-        self.assertTrue(may("coawp", "cw-1", failed=["coawp"]))
-        self.assertFalse(may("ats", "jr-1", "wd-acme-R1"))                  # the board was read
-        self.assertTrue(may("ats", "jr-1", "wd-acme-R1", failed=["wd-acme-"]))
+        self.assertEqual(why("jobright", "jr-1"), "unknown")                # the table is only so long
+        self.assertEqual(why("jobright", "jr-1", "abc", ended=["abc"]), "closed")   # Simplify says so
+        self.assertEqual(why("coawp", "cw-1"), "missed")
+        self.assertEqual(why("coawp", "cw-1", failed=["coawp"]), "unknown")
+        self.assertEqual(why("ats", "jr-1", "wd-acme-R1"), "missed")        # the board was read
+        self.assertEqual(why("ats", "jr-1", "wd-acme-R1", failed=["wd-acme-"]), "unknown")
 
     def test_places_that_cannot_be_read_yet(self):
         url = "https://acme.wd1.myworkdayjobs.com/en-US/Site/job/{}/Quality-Engineer-Intern_R{}"
@@ -307,12 +336,58 @@ class WholeRun(unittest.TestCase):
             self.run_bot()
             self.assertEqual([j["id"] for j in self.site()], ["jr-abc"])
 
-    def test_no_two_listings_get_one_id(self):
-        known = {"jr-a": ("jr-a", 5), "dn:x": ("jr-a", 5)}
-        hits = [{"id": "gh-1", "_lookup": {"gh-1", "dn:x"}}, {"id": "jr-a", "_lookup": {"jr-a"}},
-                {"id": "gh-2", "_lookup": {"gh-2", "dn:x"}}]
-        self.assertEqual([jid for _, jid, _ in job_bot._keep_ids(hits, known)], ["gh-1", "jr-a", "gh-2"])
-        self.assertEqual([jid for _, jid, _ in job_bot._keep_ids(hits[::2], known)], ["jr-a", "gh-2"])
+
+class Records(unittest.TestCase):
+    """Which stored job a listing belongs to."""
+    NOW = DEC_2026 + 20 * 86400
+
+    def rec(self, rid, *ids, first=DEC_2026, **more):
+        return {"id": rid, "first_seen": first, "posted": first, "ids": [rid, *ids], "dates": {}, **more}
+
+    def settle(self, hits, found, **kw):
+        return job_bot._settle(hits, found, self.NOW, **kw)
+
+    def test_the_older_of_two_copies_survives(self):
+        j = job(n=5, id="gh-5", posted=self.NOW)
+        [out], merged = self.settle([j], {"gh-5": [
+            (0, self.rec("gh-5", "pid:gh:5", first=DEC_2026 + 86400)), (2, self.rec("jr-1"))]})
+        self.assertEqual((out["_id"], out["date_posted"], merged), ("jr-1", DEC_2026, {"gh-5": "jr-1"}))
+
+    def test_two_numbers_never_share_a_record(self):
+        a, b = job(n=1, id="gh-1"), job(n=2, id="gh-2")
+        jr = self.rec("jr-1")
+        out, merged = self.settle([a, b], {"gh-1": [(2, jr)], "gh-2": [(2, jr)]})
+        self.assertEqual(([j["_id"] for j in out], merged), (["jr-1", "gh-2"], {}))
+        [out], _ = self.settle([b], {"gh-2": [(2, self.rec("jr-1", "pid:gh:1"))]})
+        self.assertEqual(out["_id"], "gh-2")
+
+    def test_a_job_known_by_number_does_not_silence_the_next(self):
+        [out], _ = self.settle([feed(id="jr-1")], {"jr-1": [(0, self.rec("jr-1", "pid:gh:1"))]})
+        self.assertTrue(is_new(job(n=2, id="gh-2"), job_bot.seen_keys(out)))
+
+    def test_two_listings_of_one_record_become_one(self):
+        out, _ = self.settle([job(n=1, id="gh-1"), feed(id="jr-9", title="Mfg Intern")],
+                             {"gh-1": [(0, self.rec("gh-1", "jr-9", "pid:gh:1"))],
+                              "jr-9": [(1, self.rec("gh-1", "jr-9", "pid:gh:1"))]})
+        self.assertEqual([(j["_id"], j["source"]) for j in out], [("gh-1", "ats:deere")])
+
+    def test_without_records_every_listing_keeps_an_id_of_its_own(self):
+        a, b = {"id": "jr-a", "first_seen": 5}, {"id": "jr-b", "first_seen": 6}
+        out, merged = self.settle([feed(id="jr-a"), feed(id="jr-b", place="Decatur, IL"), job(n=2, id="gh-2")],
+                                  {"jr-a": [(0, a)], "jr-b": [(0, b), (2, a)], "gh-2": [(2, a)]}, merge=False)
+        self.assertEqual(([j["_id"] for j in out], merged), (["jr-a", "jr-b", "gh-2"], {}))
+        self.assertEqual(out[0]["date_posted"], DEC_2026)
+
+    def test_an_opening_long_gone_gives_its_id_to_nobody(self):
+        [out], _ = self.settle([job(n=1, id="gh-1", posted=DEC_2027)], {}, stale={"gh-1"})
+        self.assertEqual(out["_id"], "gh-1~2028")
+
+    def test_words_in_another_order(self):
+        core = lambda t, p="Moline, IL": job_bot._core_words(feed(title=t, place=p))
+        self.assertEqual(core("Quality Intern - Moline, IL"), core("Quality Internship Program (Summer 2027)"))
+        self.assertNotEqual(core("Mechanical Engineering Intern"), core("Mechanical Engineering Graduate Intern"))
+        self.assertNotEqual(core("Quality Intern 1"), core("Quality Intern 2"))
+        self.assertIsNone(core("Intern"))
 
 
 if __name__ == "__main__":

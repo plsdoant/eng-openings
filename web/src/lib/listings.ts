@@ -26,6 +26,7 @@ export async function localListings(): Promise<Listings> {
       terms: j.terms || [],
       url: j.url,
       posted_ts: j.posted || 0,
+      reposted_ts: j.reposted || 0,
       updated_ts: j.updated || 0,
       first_seen_ts: j.first_seen || 0,
       last_seen_ts: raw.generated_at || 0,
@@ -63,14 +64,19 @@ const PAGE = 1000;
     row level security, so never read another table here. */
 export async function publicListings(admin: SupabaseClient): Promise<Listings> {
   const jobs: Job[] = [];
+  let columns = PUBLIC_COLUMNS + ",reposted_ts";
   for (;;) {
     const { data, error } = await admin
       .from("jobs")
-      .select(PUBLIC_COLUMNS)
+      .select(columns)
       .eq("is_active", true)
       .order("posted_ts", { ascending: false })
       .order("id")
       .range(jobs.length, jobs.length + PAGE - 1);
+    if (error?.code === "42703" && columns !== PUBLIC_COLUMNS) {
+      columns = PUBLIC_COLUMNS; // migration 002 hasn't been run yet
+      continue;
+    }
     if (error) throw error;
     const rows = data || [];
     for (const row of rows)

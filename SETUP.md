@@ -63,9 +63,17 @@ The database must exist before the bot first runs.
 **It worked if** it says "Success. No rows returned" and **Table Editor** lists 9 tables, including `jobs` and `workspace_owner`.
 **If not,** copy the whole file again and rerun it. Running it twice is safe.
 
+3. Do the same with the second file, in another new query. It lets the bot keep one record for each job:
+
+   ```bash
+   pbcopy < ~/Code/eng-openings/supabase/migrations/002_job_records.sql
+   ```
+
+If you ever rerun the first file, rerun this one after it.
+
 ### Make yourself the owner
 
-1. Copy the second script:
+1. Copy the owner script:
 
    ```bash
    pbcopy < ~/Code/eng-openings/supabase/set_owner.sql

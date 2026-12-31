@@ -74,6 +74,15 @@ SEEN_DAYS = 270
 # this long after they were read, once no open job needs them.
 CLOSED_DAYS = 90
 
+# A listing closes once its source has been read this many times without it.
+MISSES_TO_CLOSE = 3
+
+# A source's new date counts as a repost only when it moves by this much.
+REPOST_GAP = 2 * 86400
+
+# After this long unlisted, a similar title is a new opening, not a repost.
+FORGET_DAYS = 180
+
 # Dates only need to be roughly right, so a key is saved again this often.
 TOUCH_DAYS = 30
 
@@ -361,6 +370,23 @@ def _loose_title(job):
     return " ".join(sorted(set(t.split()) - _FILLER))
 
 
+# Words that say nothing about which job it is. Not "graduate" or "masters":
+# employers post those as separate jobs.
+_GENERIC = _FILLER | {"program", "programme", "opportunity", "opportunities",
+                      "student", "students", "university", "hybrid", "remote",
+                      "onsite", "new"}
+
+
+def _core_words(job):
+    """The title's words that identify the job, in any order. Beyond
+    _loose_title, places and generic words go too, so 'Quality Intern - Moline,
+    IL' and 'Quality Internship Program' are equal when both are in Moline.
+    None if fewer than two words are left: too little to go on."""
+    places = set(_norm(" ".join(l for l in job.get("locations") or [] if l)).split())
+    words = frozenset(_loose_title(job).split()) - _GENERIC - places
+    return words if len(words) > 1 else None
+
+
 def _states(job):
     """US state codes named in the listing's locations."""
     return {k.rsplit("|", 1)[1] for k in filters.place_keys(job)} - {""}
@@ -453,7 +479,7 @@ def drop_cross_source_dupes(jobs):
             join(i, owner.setdefault(f"pid:{p}", i))
         for k in place_role_keys(j):
             by_role[k].append(i)
-        if t := _loose_title(j):
+        if t := _core_words(j) or _loose_title(j):
             by_title[t].append(i)
     for idxs in by_role.values():
         for a, b in combinations(idxs, 2):
@@ -467,22 +493,198 @@ def drop_cross_source_dupes(jobs):
     groups = defaultdict(list)
     for i, j in enumerate(jobs):
         groups[find(i)].append(j)
-    out = []
-    for copies in groups.values():
-        keep = next((c for c in copies if is_ats(c)), copies[0])
-        if len(copies) > 1:
-            keep = {**keep, "_keys": set().union(*map(_own_keys, copies)),
-                    "_lookup": set().union(*map(_own_lookup, copies)),
-                    "_boards": {c.get("_board") for c in copies}}
-            if any(posting_id(c.get("url")) for c in copies):
-                # We know which number the unnumbered copies stand for.
-                keep["_keys"] = {k for k in keep["_keys"] if not k.startswith("dn:")}
-                keep["_lookup"] = {k for k in keep["_lookup"] if not k.startswith("dk:")}
-            # A feed copy often knows the term, which boards never give.
-            keep["terms"] = keep.get("terms") or next(
-                (c["terms"] for c in copies if c.get("terms")), [])
-        out.append(keep)
-    return out
+    return [_combine(copies) for copies in groups.values()]
+
+
+def _combine(copies):
+    """One listing for several copies of a job, carrying every copy's keys."""
+    keep = next((c for c in copies if is_ats(c)), copies[0])
+    if len(copies) == 1:
+        return keep
+    dates = defaultdict(int)
+    for c in copies:
+        for source, day in _source_dates(c).items():
+            dates[source] = max(dates[source], day)
+    keep = {**keep, "_keys": set().union(*map(seen_keys, copies)),
+            "_lookup": set().union(*map(lookup_keys, copies)),
+            "_boards": set().union(*(c.get("_boards") or {c.get("_board")} for c in copies)),
+            "_dates": dict(dates)}
+    if _pids(keep["_keys"]):
+        _drop_unnumbered(keep)
+    # A feed copy often knows the term, which boards never give.
+    keep["terms"] = keep.get("terms") or next(
+        (c["terms"] for c in copies if c.get("terms")), [])
+    return keep
+
+
+def _drop_unnumbered(job):
+    """We know which number the unnumbered copies stand for."""
+    job["_keys"] = {k for k in job["_keys"] if not k.startswith("dn:")}
+    job["_lookup"] = {k for k in job["_lookup"] if not k.startswith("dk:")}
+
+
+def _pids(keys):
+    return {k for k in keys if k.startswith("pid:")}
+
+
+def _source_dates(job):
+    """{source: the date it gives now}, for each source with a copy."""
+    if "_dates" in job:
+        return job["_dates"]
+    day = job.get("date_posted") or 0
+    return {_site_source(job)[0]: day} if day else {}
+
+
+# ---------------------------------------------------------------------------
+# JOB RECORDS
+# ---------------------------------------------------------------------------
+# A job gets one id and one posting date the first time any source lists it,
+# and keeps both. Reposts and copies found later attach to it, so they can't
+# move it up the list, get it past ALERT_DAYS or undo a pass.
+
+def attach_records(hits):
+    """Match this run's jobs to the stored ones. Returns (the jobs to list,
+    jobs reposted after SITE_DAYS, {retired id: the job it became}). Saves
+    nothing: export_site does."""
+    now = int(time.time())
+    on, stale = True, set()
+    found = defaultdict(list)                    # job -> [(how sure, record)]
+    lookups = {job_key(j): sorted(lookup_keys(j)) for j in hits}
+    if supabase_sync.enabled():
+        on = supabase_sync.has_records(SSL_CTX)
+        if on:
+            owns = {job_key(j): sorted(k for k in seen_keys(j) if not k.startswith(("dk:", "dn:")))
+                    for j in hits}
+            for r in supabase_sync.records(lookups, owns, SSL_CTX):
+                if r["last_seen"] < now - FORGET_DAYS * 86400:
+                    stale.add(r["id"])      # last year's opening
+                    continue
+                found[r["job"]].append((_sureness(r["job"], r["id"], r["key"]), r))
+        else:
+            print("  job records are off: reposts can come back until"
+                  " supabase/migrations/002_job_records.sql has been run")
+            known = supabase_sync.known_jobs(lookups, SSL_CTX)
+            for key, keys in lookups.items():
+                for k in keys:
+                    if k in known:
+                        rid, first = known[k]
+                        found[key].append((_sureness(key, rid, k), {"id": rid, "first_seen": first}))
+    else:
+        by_key = defaultdict(list)
+        for r in _site_records():
+            for k in {r["id"], *(r.get("seen_keys") or [])}:
+                by_key[k].append(r)
+        for key, keys in lookups.items():
+            for k in keys:
+                for r in by_key.get(k, ()):
+                    found[key].append((_sureness(key, r["id"], k), r))
+    if on:
+        _find_reworded(hits, found, now)
+    out, merged = _settle(hits, found, now, on, stale)
+    listed = [j for j in out if younger(j, SITE_DAYS)]
+    old = [j for j in out if not younger(j, SITE_DAYS)]
+    if merged or old:
+        print(f"  {len(merged)} saved copies turned out to be known jobs,"
+              f" {len(old)} listings are reposts of jobs older than {SITE_DAYS} days")
+    return listed, old, merged
+
+
+def _sureness(job, record_id, key):
+    """0 for its own record, 1 for a shared id or number, 2 for role and place."""
+    return 0 if record_id == job else 2 if key.startswith(("dk:", "dn:")) else 1
+
+
+def _find_reworded(hits, found, now):
+    """For jobs nothing matched, look for a stored job with the same words in
+    another order. The first run with records does this for every job, to merge
+    the copies saved before."""
+    if supabase_sync.enabled():
+        ask = hits if supabase_sync.get_meta("records", SSL_CTX) is None else \
+            [j for j in hits if job_key(j) not in found]
+        firsts = {w[0] for j in ask if (w := _company_words(j.get("company_name")))}
+        stored = supabase_sync.similar(sorted(firsts), now - FORGET_DAYS * 86400, SSL_CTX) if firsts else []
+    else:
+        ask, stored = [j for j in hits if job_key(j) not in found], _site_records()
+    by_words = defaultdict(list)
+    for r in stored:
+        c = {"title": r["title"], "company_name": r["company"], "locations": r.get("locations"),
+             "terms": r.get("terms"), "date_posted": r.get("posted") or r.get("first_seen")}
+        if w := _core_words(c):
+            by_words[w].append((c, r))
+    for j in ask:
+        same = [r for c, r in by_words.get(_core_words(j), ()) if _same_role(j, c)]
+        if not filters.place_keys(j):
+            same = same[:1]              # without a place it fits every plant
+        had = {r["id"] for _, r in found.get(job_key(j), ())}
+        for r in same:
+            if r["id"] not in had:
+                found[job_key(j)].append((3, r))
+
+
+def _settle(hits, found, now, merge=True, stale=frozenset()):
+    """Give each job its record: (jobs, {retired id: surviving id}). The surest
+    matches go first. Two employer numbers never share a record. Without merge,
+    a job takes one record and the others stay as they are. stale ids belong to
+    openings long gone, so a job that would get one gets a new id."""
+    root = list(range(len(hits)))
+    pids = [_pids(seen_keys(j)) for j in hits]
+    at = {job_key(j): i for i, j in enumerate(hits)}
+    owner, mine = {}, defaultdict(list)
+
+    def find(i):
+        while root[i] != i:
+            i = root[i]
+        return i
+
+    def clash(a, b):
+        return bool(a and b and not a & b)
+
+    age = lambda r: (r.get("first_seen") or now, r["id"])
+    pairs = [(sure, *age(r), at[key], r) for key, rs in found.items() for sure, r in rs]
+    for sure, _, rid, i, r in sorted(pairs, key=lambda p: p[:4]):
+        i, theirs = find(i), _pids(r.get("ids") or ())
+        if rid not in owner:
+            if (sure and clash(pids[i], theirs)) or (mine[i] and not merge):
+                continue
+            owner[rid] = i
+            mine[i].append(r)
+            pids[i] |= theirs
+        elif merge and (o := find(owner[rid])) != i and not clash(pids[i], pids[o]):
+            root[i] = o                 # one job, listed under two titles
+            mine[o] += mine.pop(i, [])
+            pids[o] |= pids[i]
+
+    groups, out, merged = defaultdict(list), [], {}
+    for i, j in enumerate(hits):
+        groups[find(i)].append(j)
+    for i, copies in groups.items():
+        j = {**_combine(copies)}
+        dates = _source_dates(j)
+        j["_keys"], j["_lookup"] = set(seen_keys(j)), set(lookup_keys(j))
+        records = sorted(mine.get(i, ()), key=age)
+        fresh_id = job_key(j)
+        if fresh_id in stale:
+            fresh_id += f"~{season(j)}"
+        j["_id"] = records[0]["id"] if records else fresh_id
+        j["_first_seen"] = (records and records[0].get("first_seen")) or now
+        j["_reposted"], j["_dates"] = 0, dict(dates)
+        for r in records:
+            merged.update({r["id"]: j["_id"]} if r["id"] != j["_id"] else {})
+            ids = {r["id"], *(r.get("ids") or ())}
+            j["_keys"] |= ids
+            j["_lookup"] |= ids
+            j["_reposted"] = max(j["_reposted"], r.get("reposted") or 0)
+            for source, first in (r.get("dates") or {}).items():
+                if first and dates.get(source, 0) - first >= REPOST_GAP:
+                    j["_reposted"] = max(j["_reposted"], dates[source])
+                j["_dates"][source] = min(first, j["_dates"].get(source) or first)
+        if _pids(j["_keys"]):
+            _drop_unnumbered(j)
+        if records and "posted" in records[0]:
+            first = next((r["posted"] for r in records if r.get("posted")), 0)
+            j["date_posted"] = first or min(j.get("date_posted") or 0, j["_first_seen"])
+        out.append(j)
+    return out, merged
 
 
 # ---------------------------------------------------------------------------
@@ -678,63 +880,57 @@ def _site_source(job):
 _BOARD_ID = re.compile(r"^(gh|lv|as|sr|wd|or)-")
 
 
-def _may_be_open(row, failed, ended):
-    """Whether a listing that wasn't found this run could still be open. Its
-    company's board knows best, if it was ever seen on one that answered this
-    time. Jobright only shows its newest hundred, so missing there says
-    nothing. ended holds the ids the feeds have marked closed."""
+def _site_rows():
+    """The listings in data/jobs.json, for running without Supabase."""
+    try:
+        return json.loads(SITE_FILE.read_text())["jobs"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+
+
+def _site_records():
+    """The same, with what bot_records in the database would give."""
+    return [{**r, "dates": r.get("source_dates") or {},
+             "ids": [k for k in r.get("seen_keys") or [] if not k.startswith(("dk:", "dn:"))]}
+            for r in _site_rows()]
+
+
+def _why_gone(row, failed, ended):
+    """What it means that a listing wasn't found this run: "unknown" if its
+    source wasn't read or can't tell, "closed" if that's certain, or "missed".
+    Its company's board knows best, if it was ever seen on one. Jobright only
+    shows its newest hundred, so missing there says nothing. ended holds the
+    ids that are marked closed or listed but no longer a match."""
     ids = {row["id"], *(row.get("seen_keys") or [])}
     on_boards = {i for i in ids if _BOARD_ID.match(i)}
+    if any(i.startswith(p) for i in on_boards for p in failed if p.endswith("-")):
+        return "unknown"
+    if (on_boards or ids) & ended:
+        return "closed"
     if on_boards:
-        return any(i.startswith(p) for i in on_boards for p in failed if p.endswith("-"))
-    if ids & ended:
-        return False
+        return "missed"
     if row.get("title") and row.get("family") != filters.WORDS.plain \
             and filters.family_of(row["title"], company=row.get("company") or "") is None:
-        return False                # words.json has changed its mind
-    return row.get("source") in failed or any(i.startswith("jr-") for i in ids)
+        return "closed"             # words.json has changed its mind
+    if row.get("source") in failed or any(i.startswith("jr-") for i in ids):
+        return "unknown"
+    return "missed"
 
 
-def _keep_ids(hits, known):
-    """[(job, id, first seen)]. A job listed before keeps the id it had, even
-    if the copy we keep has moved from a feed to the company's own board, so
-    passing on it or applying still holds. known is {key: (id, first seen)}."""
-    now, out, taken = int(time.time()), [], set()
-    listed = {job_key(j) for j in hits}
-    for j in hits:
-        old = [known[k] for k in lookup_keys(j) if k in known]
-        own = known.get(job_key(j))
-        jid = own[0] if own else min(old, key=lambda x: x[1] or now)[0] if old else job_key(j)
-        # Never the id of another listing: two rows with one id can't be saved.
-        if jid in taken or jid in listed:
-            jid = job_key(j)
-        taken.add(jid)
-        out.append((j, jid, min((t for _, t in old if t), default=now)))
-    return out
-
-
-def export_site(hits, all_jobs, cache, failed=frozenset(), read=frozenset()):
+def export_site(hits, all_jobs, cache, failed=frozenset(), read=frozenset(), old=(), merged=None):
     """Write every listing that currently passes the filters, to Supabase when
-    it's configured, otherwise to data/jobs.json. A listing that's gone is
-    closed, unless its source failed this run. Returns (id, url) pairs."""
+    it's configured, otherwise to data/jobs.json. hits, old and merged are from
+    attach_records. A listing closes once its source has been read
+    MISSES_TO_CLOSE times without it."""
     use_sb = supabase_sync.enabled()
+    counting = not use_sb or supabase_sync.has_records(SSL_CTX)
     now = int(time.time())
-    before, known = [], {}
-    if use_sb:
-        known = supabase_sync.known_jobs({job_key(j): sorted(lookup_keys(j)) for j in hits}, SSL_CTX)
-    elif SITE_FILE.exists():
-        try:
-            before = json.loads(SITE_FILE.read_text())["jobs"]
-        except (ValueError, KeyError, TypeError):
-            pass
-    for b in sorted(before, key=lambda b: b.get("first_seen") or now):
-        for k in b.get("seen_keys") or []:
-            known.setdefault(k, (b["id"], b.get("first_seen") or 0))
-    known.update({b["id"]: (b["id"], b.get("first_seen") or 0) for b in before})
+    merged = merged or {}
+    before = [] if use_sb else [b for b in _site_rows() if b["id"] not in merged]
 
     rows, cached_as = [], {}
-    for j, jid, first_seen in _keep_ids(
-            sorted(hits, key=lambda x: x.get("date_posted") or 0, reverse=True), known):
+    for j in sorted([*hits, *old], key=lambda x: x.get("date_posted") or 0, reverse=True):
+        jid = j["_id"]
         cached_as[jid] = job_key(j)
         source, board = _site_source(j)
         company, title, url = j.get("company_name", ""), j.get("title", ""), j.get("url", "")
@@ -750,7 +946,8 @@ def export_site(hits, all_jobs, cache, failed=frozenset(), read=frozenset()):
             "url": url,
             "posted": j.get("date_posted") or 0,
             "updated": j.get("date_updated") or 0,
-            "first_seen": first_seen,
+            "first_seen": j["_first_seen"],
+            "reposted": j["_reposted"],
             "source": source,
             "board": board,
             "family": family(j) or filters.WORDS.plain,
@@ -759,17 +956,30 @@ def export_site(hits, all_jobs, cache, failed=frozenset(), read=frozenset()):
             "degrees": j.get("degrees") or [],
             "company_url": j.get("company_url"),
             "details": details.public(cache.get(job_key(j))),
+            "source_dates": j["_dates"],
             "seen_keys": sorted(seen_keys(j) | {jid}),
         })
 
+    expired = {j["_id"] for j in old}
     live = {r["id"] for r in rows}
-    gone = supabase_sync.unlisted_jobs(live, SSL_CTX) if use_sb else \
+    gone = supabase_sync.unlisted_jobs(live | set(merged), SSL_CTX) if use_sb else \
         [b for b in before if b["id"] not in live]
-    ended = {job_key(j) for j in all_jobs if not j.get("active", True)}
-    held = [b for b in gone if _may_be_open(b, failed, ended)
-            and now - (b.get("posted") or b.get("first_seen") or 0) <= SITE_DAYS * 86400]
+    matched = set().union(*map(seen_keys, [*hits, *old]))
+    ended = {job_key(j) for j in all_jobs} - matched
+    held, missed = [], defaultdict(list)
+    for b in gone:
+        why = _why_gone(b, failed, ended)
+        if why == "closed" or now - (b.get("posted") or b.get("first_seen") or 0) > SITE_DAYS * 86400:
+            continue
+        if why == "missed":
+            b["misses"] = (b.get("misses") or 0) + 1
+            if not counting or b["misses"] >= MISSES_TO_CLOSE:
+                continue
+            missed[b["misses"]].append(b["id"])
+        held.append(b)
     if held:
-        print(f"  {len(held)} listings kept open because their source wasn't read or can't tell")
+        print(f"  {len(held)} listings kept open because their source wasn't read, can't tell,"
+              " or only just dropped them")
     # Every board is one of three this run: it answered, it was asked and didn't,
     # or it wasn't its turn.
     boards = {ats.tag(*c) for c in ats.COMPANIES}
@@ -787,16 +997,17 @@ def export_site(hits, all_jobs, cache, failed=frozenset(), read=frozenset()):
     if use_sb:
         held_ids = {b["id"] for b in held}
         closed = [b["id"] for b in gone if b["id"] not in held_ids]
-        supabase_sync.sync_jobs(rows, cached_as, closed, len(held), scanned, names, now, SSL_CTX)
-        old = now - CLOSED_DAYS * 86400
-        supabase_sync.prune(old, old, SSL_CTX)
+        supabase_sync.sync_jobs(rows, cached_as, closed, len(held), scanned, names, now, SSL_CTX,
+                                expired=expired, merged=merged, missed=missed)
+        cutoff = now - CLOSED_DAYS * 86400
+        supabase_sync.prune(cutoff, cutoff, SSL_CTX)
         return
     SITE_FILE.parent.mkdir(exist_ok=True)
     SITE_FILE.write_text(json.dumps({
         "generated_at": now, "scanned": scanned, "companies_polled": names,
-        "jobs": rows + held,
+        "jobs": [r for r in rows if r["id"] not in expired] + held,
     }, indent=0, ensure_ascii=False))
-    print(f"  exported {len(rows) + len(held)} listings to {SITE_FILE.relative_to(Path(__file__).parent)}")
+    print(f"  exported {len(rows) - len(expired) + len(held)} listings to {SITE_FILE.relative_to(Path(__file__).parent)}")
 
 
 # ---------------------------------------------------------------------------
@@ -814,9 +1025,13 @@ QUEUE_PER_RUN = 10
 LINKED_PER_RUN = 10
 
 
+def _company_words(name):
+    return _norm(name, lambda s: _CO_SUFFIXES.sub(" ", s)).split()
+
+
 def _company_key(name):
     """'Expedia Group, Inc.' -> 'expedia': dedupe_key's company half."""
-    return _norm(name, lambda s: _CO_SUFFIXES.sub(" ", s)).replace(" ", "")
+    return "".join(_company_words(name))
 
 
 def _file_stem(name):
@@ -1325,6 +1540,7 @@ def main():
     seen, failed, read = Seen(), set(), set()
     all_jobs = fetch_all(failed, seen.boards, read, args.workday)
     hits, cache = find_matches(all_jobs, PLACES_PER_RUN if args.workday is None else args.workday)
+    hits, old, merged = attach_records(hits)
     if not (args.dry_run or args.test):
         seen.save_boards()
 
@@ -1332,10 +1548,10 @@ def main():
         if args.details:
             cache = details.update([(job_key(j), j.get("url")) for j in hits],
                                    SSL_CTX, limit=None, cache=cache)
-        export_site(hits, all_jobs, cache, failed, read)
+        export_site(hits, all_jobs, cache, failed, read, old, merged)
         return 0
 
-    seen.look_up(hits)
+    seen.look_up(hits + old)
     new = [j for j in hits if not seen.has(j)]
     fresh = [j for j in new if younger(j, ALERT_DAYS) and not seen.first_look(j)]
     fresh.sort(key=lambda j: j.get("date_posted") or 0, reverse=True)
@@ -1358,7 +1574,7 @@ def main():
 
     if args.seed:
         seen.ready |= read
-        seen.add(hits)
+        seen.add(hits + old)
         seen.save_boards()
         print(f"  seeded {len(hits)} listings. Future runs alert on new ones only.")
         return 0
@@ -1369,7 +1585,7 @@ def main():
     print(f"  posted {len(posted)}" + (f", {len(missed)} waiting for the next run" if missed else ""))
     # Remember everything else on the list too, so a role that briefly drops
     # off a feed doesn't alert again when it comes back.
-    seen.add([j for j in hits if job_key(j) not in gone])
+    seen.add([j for j in hits + old if job_key(j) not in gone])
     seen.ready |= read
     seen.save_boards()
 
@@ -1377,7 +1593,7 @@ def main():
         cache = details.update([(job_key(j), j.get("url")) for j in hits], SSL_CTX, cache=cache)
     except Exception as e:
         print(f"  WARN: reading postings failed: {e}", file=sys.stderr)
-    export_site(hits, all_jobs, cache, failed, read)
+    export_site(hits, all_jobs, cache, failed, read, old, merged)
     post_status(posted, all_jobs, seen.heartbeat)
     seen.save_heartbeat()
 

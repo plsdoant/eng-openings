@@ -1,7 +1,8 @@
 -- ============================================================================
 -- Eng Openings: one person's workspace, with row level security
 -- Run this in the SQL Editor of a new Supabase project of its own, then run
--- supabase/set_owner.sql. Running it again does no harm.
+-- 002_job_records.sql and supabase/set_owner.sql. Running it again does no
+-- harm, as long as 002 is run again after it.
 -- ============================================================================
 
 

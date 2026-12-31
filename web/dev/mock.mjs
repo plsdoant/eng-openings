@@ -63,10 +63,10 @@ function reset() {
   // Slide the dates so the newest listing is always a few minutes old, and
   // found half an hour after it was posted: the file has one first look only.
   const shift = Math.floor(Date.now() / 1000) - 1500 - Math.max(...raw.jobs.map((j) => Math.max(j.posted || 0, j.first_seen || 0)));
-  const jobs = raw.jobs.map((j) => ({
+  const jobs = raw.jobs.map((j, i) => ({
     id: j.id, dedupe_key: null, req_id: j.req_id || null,
     title: j.title, company: j.company, company_key: j.company_key || key(j.company), locations: j.locations || [], terms: j.terms || [], url: j.url,
-    posted_ts: j.posted ? j.posted + shift : 0, updated_ts: j.updated || 0, first_seen_ts: Math.min(Math.floor(Date.now() / 1000), (j.posted || j.first_seen || 0) + shift + 1800), last_seen_ts: raw.generated_at,
+    posted_ts: j.posted ? j.posted + shift : 0, reposted_ts: i % 9 ? 0 : Math.floor(Date.now() / 1000) - 7200, updated_ts: j.updated || 0, first_seen_ts: Math.min(Math.floor(Date.now() / 1000), (j.posted || j.first_seen || 0) + shift + 1800), last_seen_ts: raw.generated_at,
     source: j.source, board: j.board || null, family: j.family || null, category: j.category || null, sponsorship: j.sponsorship || null, degrees: j.degrees || [],
     company_url: j.company_url || null, details: j.details || details(), seen_keys: [], is_active: true,
   }));

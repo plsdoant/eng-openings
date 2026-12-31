@@ -31,13 +31,16 @@ import {
   type View,
 } from "./model";
 import { finish, groupOf, run, settle, shove, snapshot, type Snapshot } from "./motion";
-import { PassedPage } from "./PassedPage";
+import { HiddenFrom, PassedPage } from "./PassedPage";
+import { SimpleDays, SimpleHead, SimpleList } from "./SimpleFeed";
 import { Stations } from "./Stations";
 import { useFilters } from "./useFilters";
 import { lastVisit, leadWithNew, readFolds, saveFolds } from "./visit";
 
 /** A row above this is under the bar that stays at the top. */
 const UNDER_BAR = 24;
+/** The same in the simple view, whose rows are half as high. */
+const UNDER_DATE = 36;
 /** With no more than this many matching, nothing is folded. */
 const FEW = 80;
 /** Refreshing this near the top shows the new jobs arriving. */
@@ -50,17 +53,21 @@ const opened = Date.now();
 
 interface Props {
   ws: Workspace;
+  /** Words only: the same jobs and actions without the machine. */
+  simple: boolean;
   onTrack: (appId: string) => void;
   onStage: (status: ApplicationStatus) => void;
   onChooseCompanies: () => void;
   onSeeTracker: () => void;
 }
 
-export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker }: Props) {
+export function FeedView({ ws, simple, onTrack, onStage, onChooseCompanies, onSeeTracker }: Props) {
   const { filters, change, clear } = useFilters();
   const { view } = filters;
   const phone = useMedia("(max-width: 639px)");
-  const beside = useMedia("(min-width: 1200px)");
+  const wide = useMedia("(min-width: 1200px)");
+  const beside = wide && !simple;
+  const stacked = useMedia("(max-width: 999px)");
   const [before30] = useState(lastVisit);
   // On a first visit nothing is new until something arrives.
   const since = before30 ?? opened;
@@ -263,7 +270,7 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
       const kept = !hold && !(arrived.length && atTop) && was.hold && row(was.hold.id);
       if (kept && groupOf(kept) === was.hold!.group)
         window.scrollBy(0, kept.getBoundingClientRect().top - was.hold!.top);
-      if (!(arrived.length && atTop && run(page, was.tops))) settle(page, was.tops);
+      if (!simple && !(arrived.length && atTop && run(page, was.tops))) settle(page, was.tops);
     }
     flight.current?.();
     flight.current = null;
@@ -295,7 +302,7 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
         const name = home && page.querySelector<HTMLElement>(`[data-segment="${CSS.escape(home.key)}"] h2 button`);
         (name || page.querySelector<HTMLElement>("h1"))?.focus({ preventScroll: true });
       }
-    } else if (was?.had && document.activeElement === document.body)
+    } else if (was?.had && document.activeElement === document.body && !(simple && focusApplied.current))
       (
         row(was.had.id)?.querySelector<HTMLElement>(was.had.what) ||
         row(was.had.id)?.querySelector<HTMLElement>("[data-job-title]") ||
@@ -371,7 +378,7 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
     const undo = item.passed;
     const leaves = undo ? view === "passed" : view === "inbox" || view === "preferred";
     if (leaves) {
-      if (!undo) flight.current = shove(row(id), root.current);
+      if (!undo && !simple) flight.current = shove(row(id), root.current);
       leave(id, new Set([id]), how);
     }
     ws.dismiss([item.job], undo);
@@ -380,8 +387,8 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
   async function apply(id: string, status: "Waiting response" | "Saved" = "Waiting response") {
     const item = byId.get(id);
     if (!item || item.app || busyId === id) return;
-    const from = document.activeElement?.closest<HTMLElement>(".slip, .acts");
-    if (from) focusApplied.current = { id, area: from.matches(".acts") ? ".acts" : ".slip" };
+    const from = document.activeElement?.closest<HTMLElement>(".slip, .acts, .row-acts");
+    if (from) focusApplied.current = { id, area: [".acts", ".row-acts"].find((a) => from.matches(a)) || ".slip" };
     setBusyId(id);
     try {
       await ws.quickApply(item.job, status);
@@ -464,7 +471,7 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
     if (root.current) finish(root.current);
     // From here down, or all of it when it's folded.
     const rest = segment.items.filter(
-      (i) => i.open && (shut.has(key) || (row(i.job.id)?.getBoundingClientRect().top ?? 0) > UNDER_BAR)
+      (i) => i.open && (shut.has(key) || (row(i.job.id)?.getBoundingClientRect().top ?? 0) > (simple ? UNDER_DATE : UNDER_BAR))
     );
     if (!rest.length) return;
     const gone = new Set(rest.map((i) => i.job.id));
@@ -588,17 +595,18 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
     ["all", "All open", items.length],
     ["passed", "Passed", totals.passed],
   ];
+  const onView = (v: View) => {
+    setOpenId(null);
+    setSelectedId(null);
+    change({ view: v });
+  };
   const viewWords = (
     <Views
       label="Which jobs to show"
       value={view}
       items={views}
       brief={["all", "passed"]}
-      onChange={(v) => {
-        setOpenId(null);
-        setSelectedId(null);
-        change({ view: v });
-      }}
+      onChange={onView}
     />
   );
   const filterProps = { filters, change, clear, regions, kinds, matching: view === "inbox" && !filtered ? totals.inbox : shown.length };
@@ -607,7 +615,81 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
       Clear filters
     </button>
   );
+  const nothing = !ws.jobs.length ? (
+    <p>
+      {simple ? "Openings appear here" : "Jobs come down the belt"} after the next check, which runs every {CHECK_EVERY} minutes.
+    </p>
+  ) : filtered ? (
+    <>
+      <p>
+        None of the{" "}
+        {num(view === "all" ? items.length : view === "preferred" ? totals.preferred : totals.inbox + totals.older)}{" "}
+        open jobs match.
+      </p>
+      {clearLink}
+    </>
+  ) : view === "preferred" ? (
+    <>
+      <p>Nothing open at companies you prefer.</p>
+      <button type="button" className="link" onClick={onChooseCompanies}>
+        Choose companies
+      </button>
+    </>
+  ) : (
+    <Done ws={ws} older={totals.older} onPassed={() => change({ view: "passed" })} onTracker={onSeeTracker} />
+  );
+  const nonePassed =
+    !shown.length &&
+      (filtered ? (
+        <p>None of the {plural(totals.passed, "job")} you passed on match. {clearLink}</p>
+      ) : (
+        <p>You haven&apos;t passed on anything. Passed jobs land here, and you can bring them back.</p>
+      ));
+  const oldWords = `Older than two weeks, still open.${view === "inbox" ? " Not counted above." : ""}`;
+  const onUnhide = (key: string, name: string) => ws.setCompanyRule(name, key, null);
   const firstOld = !byDay ? undefined : segments.find((s) => s.old)?.key;
+
+  if (simple) {
+    const rows = { selectedId, openId, busyId, others, configured: ws.configured, stacked, phone, act };
+    return (
+      <div className="feed" ref={root}>
+        <SimpleHead
+          {...filterProps}
+          headline={headline}
+          views={views}
+          phone={phone}
+          any={ws.jobs.length > 0}
+          onView={onView}
+        />
+        {view === "passed" ? (
+          <>
+            {nonePassed && <div className="simple-none">{nonePassed}</div>}
+            <SimpleList items={shown} unsaid="Passed" {...rows} />
+            <HiddenFrom hidden={hidden} configured={ws.configured} onUnhide={onUnhide} />
+          </>
+        ) : (
+          <>
+            {bare && <div className="simple-none">{nothing}</div>}
+            <SimpleDays
+              segments={segments}
+              shut={shut}
+              oldFrom={filtered ? undefined : firstOld}
+              oldWords={oldWords}
+              preferredOnly={view === "preferred"}
+              onFold={onFold}
+              onPassRest={onPassRest}
+              {...rows}
+            />
+          </>
+        )}
+        {!phone && shown.length > 0 && <KeyLine onAll={() => setShowKeys(true)} />}
+        <div className="foot-credit">
+          <Credit />
+        </div>
+        {showKeys && <KeyList onClose={() => setShowKeys(false)} />}
+      </div>
+    );
+  }
 
   return (
     <div className="feed" ref={root}>
@@ -630,14 +712,9 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
           inline={!beside}
           configured={ws.configured}
           act={act}
-          onUnhide={(key, name) => ws.setCompanyRule(name, key, null)}
+          onUnhide={onUnhide}
         >
-          {!shown.length &&
-            (filtered ? (
-              <p>None of the {plural(totals.passed, "job")} you passed on match. {clearLink}</p>
-            ) : (
-              <p>You haven&apos;t passed on anything. Passed jobs land here, and you can bring them back.</p>
-            ))}
+          {nonePassed}
         </PassedPage>
       ) : (
         <div className="machine">
@@ -651,27 +728,7 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
               {bare && (
                 <div className="bare">
                   <Curtain id="bare" />
-                  {!ws.jobs.length ? (
-                    <p>Jobs come down the belt after the next check, which runs every {CHECK_EVERY} minutes.</p>
-                  ) : filtered ? (
-                    <>
-                      <p>
-                        None of the{" "}
-                        {num(view === "all" ? items.length : view === "preferred" ? totals.preferred : totals.inbox + totals.older)}{" "}
-                        open jobs match.
-                      </p>
-                      {clearLink}
-                    </>
-                  ) : view === "preferred" ? (
-                    <>
-                      <p>Nothing open at companies you prefer.</p>
-                      <button type="button" className="link" onClick={onChooseCompanies}>
-                        Choose companies
-                      </button>
-                    </>
-                  ) : (
-                    <Done ws={ws} older={totals.older} onPassed={() => change({ view: "passed" })} onTracker={onSeeTracker} />
-                  )}
+                  {nothing}
                 </div>
               )}
               {segments.map((s, i) => {
@@ -679,9 +736,7 @@ export function FeedView({ ws, onTrack, onStage, onChooseCompanies, onSeeTracker
                 return (
                   <React.Fragment key={s.key}>
                     {s.key === firstOld && !filtered && (
-                      <p className="old-say">
-                        Older than two weeks, still open.{view === "inbox" && " Not counted above."}
-                      </p>
+                      <p className="old-say">{oldWords}</p>
                     )}
                     <DayGroup
                       segment={s}

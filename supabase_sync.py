@@ -227,6 +227,34 @@ def save_details_entries(entries, ctx, fields):
 # Jobs feed sync
 # ---------------------------------------------------------------------------
 
+_records_on = None
+
+
+def has_records(ctx):
+    """Whether 002_job_records.sql has been run. Asked once a run."""
+    global _records_on
+    if _records_on is None:
+        try:
+            _request("GET", "jobs", ctx, query={"select": "misses,merged_into", "limit": "1"})
+            _records_on = True
+        except RuntimeError as e:
+            if "42703" not in str(e):       # anything but "no such column"
+                raise
+            _records_on = False
+    return _records_on
+
+
+def records(lookups, owns, ctx):
+    """Every stored job that lookups match, an entry for each match. lookups is
+    {job: its lookup keys}, owns {job: the ids it will be saved with}."""
+    return _call("bot_records", ctx, lookups=lookups, owns=owns) or []
+
+
+def similar(companies, since, ctx):
+    """Stored jobs, listed since then, at companies starting with these words."""
+    return _call("bot_similar", ctx, companies=companies, since=int(since)) or []
+
+
 def known_jobs(lookups, ctx):
     """{key: (id, first seen)} for the listings already stored, open or closed.
     lookups is {job: its lookup keys}; one key per match is enough."""
@@ -244,22 +272,43 @@ def unlisted_jobs(live, ctx):
     return _call("bot_unlisted_jobs", ctx, live=sorted(live)) or []
 
 
-def sync_jobs(rows, keys, closed_ids, held, scanned, companies_polled, now_ts, ctx):
+def _update_jobs(ids, change, ctx):
+    ids = sorted(ids)
+    for i in range(0, len(ids), 100):
+        in_list = ",".join('"' + jid.replace('"', "") + '"' for jid in ids[i:i + 100])
+        _request("PATCH", "jobs", ctx, query={"id": f"in.({in_list})"},
+                 body=change, prefer="return=minimal")
+
+
+def sync_jobs(rows, keys, closed_ids, held, scanned, companies_polled, now_ts, ctx,
+              expired=frozenset(), merged=None, missed=None):
     """Upsert active listings, close the ones that are gone, and update the
-    poll metadata. keys is {listing id: its id in the details cache}."""
-    renamed = {"posted": "posted_ts", "updated": "updated_ts", "first_seen": "first_seen_ts"}
+    poll metadata. keys is {listing id: its id in the details cache}, expired
+    the ids of rows too old to show, merged {retired id: the job it became} and
+    missed {times in a row not listed: ids}."""
+    on = has_records(ctx)
+    skip = {"details"} if on else {"details", "reposted", "source_dates"}
+    more = {"misses": 0, "merged_into": None} if on else {}
+    renamed = {"reposted": "reposted_ts", "posted": "posted_ts", "updated": "updated_ts", "first_seen": "first_seen_ts"}
     upsert_batches("jobs", [
-        {**{renamed.get(k, k): v for k, v in r.items() if k != "details"},
-         "last_seen_ts": now_ts, "is_active": True}
+        {**{renamed.get(k, k): v for k, v in r.items() if k not in skip}, **more,
+         "last_seen_ts": now_ts, "is_active": r["id"] not in expired}
         for r in rows], on_conflict="id", ctx=ctx)
     _call("bot_fill_details", ctx, listings=keys)
 
-    for i in range(0, len(closed_ids), 100):
-        in_list = ",".join('"' + jid.replace('"', "") + '"' for jid in sorted(closed_ids)[i:i + 100])
-        _request("PATCH", "jobs", ctx, query={"id": f"in.({in_list})"},
-                 body={"is_active": False}, prefer="return=minimal")
+    if on and merged:
+        # After the upsert, so the surviving job exists.
+        n = _call("bot_merge_jobs", ctx, merges=merged)
+        print(f"  merged {n['jobs']} saved copies into their jobs, carrying over"
+              f" {n['passes']} passes and {n['applications']} applications")
+    if on:
+        set_meta("records", {"at": now_ts}, ctx)
 
-    active = len(rows) + held
+    _update_jobs(closed_ids, {"is_active": False}, ctx)
+    for n, ids in (missed or {}).items():
+        _update_jobs(ids, {"misses": n}, ctx)
+
+    active = len(rows) - len(expired) + held
     set_meta("last_poll", {"generated_at": now_ts, "scanned": scanned, "active_jobs": active}, ctx)
     set_meta("companies_polled", {"companies": companies_polled, "count": len(companies_polled)}, ctx)
     print(f"  synced {active} active jobs to Supabase"

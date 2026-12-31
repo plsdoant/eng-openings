@@ -8,17 +8,10 @@ import { keysBusy, useEvent, useMedia } from "../hooks";
 import type { Workspace } from "../useWorkspace";
 import { fullDate, plural, safeUrl, shortDate, unbroken } from "../words";
 import { ApplicationPanel } from "./ApplicationPanel";
-import { isClosed, roleWords, waited, type Filter } from "./status";
+import { SimpleTools } from "./SimpleTools";
+import { isClosed, roleWords, SORTS, waited, type Filter, type Sort } from "./status";
 import { StatusSelect } from "./StatusSelect";
 import { isoAgo, WeekStrip, type Range } from "./WeekStrip";
-
-type Sort = "updated" | "applied" | "company";
-
-const SORTS: [Sort, string][] = [
-  ["updated", "Last updated first"],
-  ["applied", "Last applied first"],
-  ["company", "Company, A to Z"],
-];
 
 const COLUMNS: { name: string; has: ApplicationStatus[] }[] = [
   { name: "Saved", has: ["Saved"] },
@@ -35,13 +28,14 @@ const waits = (a: Application) => !isClosed(a) && a.status !== "Saved" && a.stat
 
 interface Props {
   ws: Workspace;
+  simple: boolean;
   /** Sent here to see one application, or one status. */
   focusId: string | null;
   stage: Filter | null;
   onArrived: () => void;
 }
 
-export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
+export function TrackerView({ ws, simple, focusId, stage, onArrived }: Props) {
   const { applications, configured } = ws;
   const phone = useMedia("(max-width: 639px)");
   const [layout, setLayout] = useState<"table" | "board">("table");
@@ -68,12 +62,19 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
     return { of: (s: ApplicationStatus) => n[s] || 0, week, active: applications.filter((a) => !isClosed(a)).length };
   }, [applications]);
 
+  /** The dates chosen, first one first. In the simple view either can be left
+      out, or typed the wrong way round. */
+  const ends = useMemo(
+    () => (range?.from && range.to && range.from > range.to ? { from: range.to, to: range.from } : range),
+    [range]
+  );
+
   const shown = useMemo(() => {
     const q = search.trim().toLowerCase();
     const rows = applications.filter(
       (a) =>
         (layout === "board" || filter === "all" || (filter === "active" ? !isClosed(a) : a.status === filter)) &&
-        (!range || (a.applied_date >= range.from && a.applied_date <= range.to)) &&
+        (!ends || (!!a.applied_date && a.applied_date >= ends.from && (!ends.to || a.applied_date <= ends.to))) &&
         (!q || `${a.company} ${a.role} ${a.req_id} ${a.notes} ${a.status}`.toLowerCase().includes(q))
     );
     const by = (k: "last_update" | "applied_date") => (a: Application, b: Application) =>
@@ -85,7 +86,7 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
           ? by("applied_date")(a, b) || by("last_update")(a, b)
           : by("last_update")(a, b) || by("applied_date")(a, b)
     );
-  }, [applications, layout, filter, search, range, sort]);
+  }, [applications, layout, filter, search, ends, sort]);
 
   const onKey = useEvent((e: KeyboardEvent) => {
     if (keysBusy(e) || (e.key !== "j" && e.key !== "k")) return;
@@ -108,6 +109,14 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
     setRange(r);
     if (r && filter === "active") setFilter("all");
   };
+
+  // The rollers need both ends, so one left open runs to the last date there is.
+  const span = useMemo(() => {
+    if (!ends || (ends.from && ends.to)) return ends;
+    const dates = applications.map((a) => a.applied_date).filter(Boolean).sort();
+    const from = ends.from || [dates[0] || ends.to, ends.to].sort()[0];
+    return { from, to: ends.to || [dates[dates.length - 1] || from, from].sort()[1] };
+  }, [ends, applications]);
 
   const open = openId ? applications.find((a) => a.id === openId) || null : null;
 
@@ -137,6 +146,11 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
     ? "No applications yet."
     : `${count.active} still open${further.length ? `, ${further.join(", ")}` : ""}. ${count.week} sent this week.`;
 
+  /** "Dec 22, 8 days": when, and how long it has been waiting. */
+  const applied = (a: Application) => {
+    const days = waits(a) ? waited(a, Date.now()) : 0;
+    return shortDate(a.applied_date) + (days ? `, ${plural(days, "day")}` : "");
+  };
   const role = (a: Application) => unbroken(roleWords(a.role));
   const links = (a: Application) => (
     <>
@@ -191,9 +205,27 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
             Sheet from Import.
           </p>
         </>
+      ) : simple ? (
+        <SimpleTools
+          count={count.of}
+          active={count.active}
+          total={applications.length}
+          shown={shown.length}
+          phone={phone}
+          filter={filter}
+          setFilter={setFilter}
+          search={search}
+          setSearch={setSearch}
+          range={range}
+          setRange={pickWeeks}
+          sort={sort}
+          setSort={setSort}
+          layout={layout}
+          setLayout={setLayout}
+        />
       ) : (
         <>
-          <WeekStrip applications={applications} range={range} onRange={pickWeeks} phone={phone} />
+          <WeekStrip applications={applications} range={span} onRange={pickWeeks} phone={phone} />
           <div className="t-tools">
             {layout === "table" ? (
               <Views<Filter>
@@ -247,7 +279,7 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
                         <p>{role(a)}</p>
                         <p className="muted">
                           {col.name === "Closed" && `${a.status}, `}
-                          {shortDate(a.last_update || a.applied_date)}
+                          {simple ? applied(a) : shortDate(a.last_update || a.applied_date)}
                           {a.notes && `. ${a.notes}`}
                         </p>
                       </li>
@@ -279,7 +311,7 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
               <li key={a.id} onClick={() => setOpenId(a.id)}>
                 <div>
                   {name(a)}
-                  <span>{shortDate(a.applied_date)}</span>
+                  <span>{simple ? applied(a) : shortDate(a.applied_date)}</span>
                 </div>
                 <p>{role(a)}</p>
                 <div>
@@ -297,10 +329,14 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
                   <th scope="col">Status</th>
                   <th scope="col">Company</th>
                   <th scope="col">Role</th>
-                  <th scope="col" className="wide">Req ID</th>
+                  {!simple && <th scope="col" className="wide">Req ID</th>}
                   <th scope="col">Applied</th>
-                  <th scope="col" className="num">Days waiting</th>
-                  <th scope="col" className="wide">Updated</th>
+                  {!simple && (
+                    <>
+                      <th scope="col" className="num">Days waiting</th>
+                      <th scope="col" className="wide">Updated</th>
+                    </>
+                  )}
                   <th scope="col">Notes</th>
                   <th scope="col">Links</th>
                 </tr>
@@ -311,10 +347,14 @@ export function TrackerView({ ws, focusId, stage, onArrived }: Props) {
                     <td>{status(a)}</td>
                     <td>{name(a)}</td>
                     <td>{role(a)}</td>
-                    <td className="wide muted">{a.req_id}</td>
-                    <td className="date" title={fullDate(a.applied_date)}>{shortDate(a.applied_date)}</td>
-                    <td className="num">{waits(a) ? waited(a, Date.now()) : ""}</td>
-                    <td className="date wide" title={fullDate(a.last_update)}>{shortDate(a.last_update)}</td>
+                    {!simple && <td className="wide muted">{a.req_id}</td>}
+                    <td className="date" title={fullDate(a.applied_date)}>{simple ? applied(a) : shortDate(a.applied_date)}</td>
+                    {!simple && (
+                      <>
+                        <td className="num">{waits(a) ? waited(a, Date.now()) : ""}</td>
+                        <td className="date wide" title={fullDate(a.last_update)}>{shortDate(a.last_update)}</td>
+                      </>
+                    )}
                     <td className="muted">{a.notes}</td>
                     <td className="t-links">{links(a)}</td>
                   </tr>

@@ -35,6 +35,8 @@ export interface Job {
   terms: string[];
   url: string;
   posted_ts: number;
+  /** When a source last posted it anew. Missing before migration 002. */
+  reposted_ts?: number;
   updated_ts: number;
   first_seen_ts: number;
   last_seen_ts: number;
@@ -48,6 +50,8 @@ export interface Job {
   company_url: string | null;
   details: JobDetails | null;
   seen_keys: string[];
+  /** The job this row turned out to be another copy of. */
+  merged_into?: string | null;
   is_active: boolean;
 }
 

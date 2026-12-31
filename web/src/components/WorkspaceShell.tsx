@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import type { ApplicationStatus } from "@/lib/types";
 import { BeltEnd, Curtain, Parted, Trough } from "./Art";
 import { CompaniesView } from "./CompaniesView";
 import { Credit } from "./controls";
 import { FeedView } from "./feed/FeedView";
 import { watchVisit } from "./feed/visit";
-import { keysBusy, useEvent } from "./hooks";
+import { isSimple, keysBusy, useEvent } from "./hooks";
 import { ImportView } from "./ImportView";
 import { TrackerView } from "./tracker/TrackerView";
 import type { Filter } from "./tracker/status";
@@ -32,6 +33,26 @@ const LOADING: Record<TabId, string> = {
 
 const TOLD = "eo_guest_told";
 const THEME = "eo_theme";
+const LOOK = "eo_look";
+
+/** The open job, or else the first row in the window, to find again after the
+    page has been drawn another way. */
+function reading() {
+  const seen = (el: Element) => {
+    const { top } = el.getBoundingClientRect();
+    return top >= 0 && top < window.innerHeight;
+  };
+  const rows = [...document.querySelectorAll<HTMLElement>("main :is([data-job], [data-app], .companies tr, section)")];
+  const el =
+    rows.find((r) => seen(r) && r.querySelector('[data-job-title][aria-expanded="true"]')) || rows.find(seen);
+  if (!el) return null;
+  const { job, app } = el.dataset;
+  const same = job ? `[data-job="${CSS.escape(job)}"]` : app ? `[data-app="${CSS.escape(app)}"]` : "";
+  return {
+    top: el.getBoundingClientRect().top,
+    find: () => (same ? document.querySelector(same) : el.isConnected ? el : null),
+  };
+}
 
 /** The machine with nothing on it, for loading and for a failed load. */
 function EmptyMachine({ title, children }: { title: string; children?: React.ReactNode }) {
@@ -63,11 +84,13 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
   const [focusAppId, setFocusAppId] = useState<string | null>(null);
   const [stage, setStage] = useState<Filter | null>(null);
   const [dark, setDark] = useState(false);
+  const [simple, setSimple] = useState(false);
   const [, tick] = useState(0);
   const [told, setTold] = useState(true);
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
+    setSimple(isSimple());
     const t = new URLSearchParams(window.location.search).get("tab");
     if (TABS.some(([id]) => id === t)) setTab(t as TabId);
     if (guest) {
@@ -124,6 +147,29 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
     }
   }
 
+  /** The belt or the simple list. What was being read stays at the same height. */
+  function toggleLook() {
+    const next = !simple;
+    const hold = window.scrollY > 0 ? reading() : null;
+    if (next) document.documentElement.dataset.look = "simple";
+    else delete document.documentElement.dataset.look;
+    flushSync(() => setSimple(next));
+    const el = hold?.find();
+    // Days on the belt get their real height once near the window, which moves
+    // the row again, so it takes a few frames.
+    const keep = (frames: number) => {
+      window.scrollBy(0, el!.getBoundingClientRect().top - hold!.top);
+      if (frames) requestAnimationFrame(() => keep(frames - 1));
+    };
+    if (el) keep(5);
+    try {
+      if (next) localStorage.setItem(LOOK, "simple");
+      else localStorage.removeItem(LOOK);
+    } catch {
+      /* lasts until the page closes */
+    }
+  }
+
   const checked = ws.pollMeta?.generated_at;
   const scanned = ws.pollMeta?.scanned;
   const unanswered = scanned?.unanswered || 0;
@@ -160,21 +206,31 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
               "Checking"
             ) : checked ? (
               <>
-                <span className="lg">Checked </span>
+                <span className="lg checked">Checked </span>
                 <span className="ago">{agoWords(checked)}</span>
                 <span className="xs">Refresh</span>
-                {boards > 0 && <span className="lg">, {boards.toLocaleString("en-US")} boards</span>}
+                {boards > 0 && <span className="lg wide">, {boards.toLocaleString("en-US")} boards</span>}
               </>
             ) : (
               "Refresh"
             )}
+          </button>
+          {/* Both names are here and CSS shows one, so it is right from the
+              first paint and takes the same room in either view. */}
+          <button type="button" className="look" onClick={toggleLook}>
+            <span className="to-simple">
+              Simple<span className="look-view"> view</span>
+            </span>
+            <span className="to-belt">
+              Belt<span className="look-view"> view</span>
+            </span>
           </button>
           <button type="button" title="Change theme" onClick={toggleTheme}>
             {dark ? "Light" : "Dark"}
           </button>
           {guest && <a href="/login">Sign in</a>}
           {ws.configured && ws.userEmail && (
-            <form action="/auth/signout" method="post">
+            <form className="top-signout" action="/auth/signout" method="post">
               <button type="submit" title={`Signed in as ${ws.userEmail}`}>
                 Sign out
               </button>
@@ -228,6 +284,7 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
             {tab === "feed" && (
               <FeedView
                 ws={ws}
+                simple={simple}
                 onTrack={(id) => {
                   setStage(null);
                   setFocusAppId(id);
@@ -244,6 +301,7 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
             {tab === "tracker" && (
               <TrackerView
                 ws={ws}
+                simple={simple}
                 focusId={focusAppId}
                 stage={stage}
                 onArrived={() => {
@@ -254,6 +312,15 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
             )}
             {tab === "companies" && <CompaniesView ws={ws} />}
             {tab === "import" && <ImportView ws={ws} guest={guest} />}
+            {/* On phones the header has no room for it. */}
+            {tab === "import" && ws.configured && ws.userEmail && (
+              <form className="foot-signout" action="/auth/signout" method="post">
+                Signed in as {ws.userEmail}.{" "}
+                <button type="submit" className="link">
+                  Sign out
+                </button>
+              </form>
+            )}
           </>
         ) : ws.loading ? (
           tab === "feed" ? (

@@ -47,11 +47,16 @@ Try a title: `python3 filters.py "Process Engineer Co-op" "Boise, ID"`
 
 - **First look.** The first run, and the first time any board is read, remembers the open jobs without posting them.
 - **Alerts.** A job is remembered as soon as Discord confirms it. If Discord is down, the job waits for the next run, and the run exits with an error so it gets noticed.
-- **Same title, different plant.** These are separate jobs. The same job from two sources is merged.
+- **Same title, different plant.** These are separate jobs, and so are two posting numbers. The same job from two sources is merged.
+- **One job, one record.** A job keeps its id and its first posting date for good. When a source lists it again under a new id, a new date or a reworded title, it stays the same job: no second alert, no jump to the top, and what you passed on or applied to still holds. Its details then say "Reposted". This needs `002_job_records.sql`; until that has run, the log says "job records are off". Without Supabase, the bot only remembers the jobs it currently lists.
 - **Next season.** Jobs are remembered with their season and forgotten after 270 days, so next year's opening alerts again.
-- **Closed jobs.** A job closes only when its source was read and no longer lists it. Jobright shows only its newest 100, so its jobs stay until they are too old.
+- **Closed jobs.** A job closes when its source was read three times in a row and didn't list it, or at once if the source says it closed. A board that fails to answer changes nothing. Jobright shows only its newest 100, so its jobs stay until they are too old.
 - **Old jobs.** In Supabase, a closed job is deleted 90 days after it was last listed, unless you applied to it, saved it or passed on it. It still won't alert again: that memory is separate.
 - **"3 Locations".** The bot asks the posting. Until that works, the job is kept with the first place in its link or with no location, unless that place is abroad.
+
+## The simple view
+
+"Simple view" in the site's header swaps the conveyor belt for a plain list, with the same jobs, filters and keys. "Belt view" goes back. Each browser remembers its own choice. On narrow windows, Sign out is at the foot of Import.
 
 ## Sources
 
@@ -73,7 +78,7 @@ workflow tries a few at a time and opens a pull request for each that works.
 
 Nothing here has been deployed yet.
 
-1. **Supabase:** create a new project. In the SQL Editor run `supabase/migrations/001_initial_schema.sql`, then `supabase/set_owner.sql` with your email in it. Keep email confirmation on. Under Authentication, Users, add yourself with a password: that is how you sign in. The email option works too, with a link that opens in the browser you asked from.
+1. **Supabase:** create a new project. In the SQL Editor run `supabase/migrations/001_initial_schema.sql`, then `supabase/migrations/002_job_records.sql`, then `supabase/set_owner.sql` with your email in it. Keep email confirmation on. Under Authentication, Users, add yourself with a password: that is how you sign in. The email option works too, with a link that opens in the browser you asked from.
 2. **GitHub secrets:** `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (the workflow stops without them), `WEBHOOK_URL`, and optionally `WEBHOOK_URL_ATS` for a separate company-board channel.
 3. **cron-job.org:** trigger the `job watch` workflow every 15 minutes. `backup.yml` also starts it every 4 hours, in case that service stops.
 4. **Pull requests:** allow GitHub Actions to create them, in the repository's Actions settings.
