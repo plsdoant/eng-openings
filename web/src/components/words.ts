@@ -56,6 +56,10 @@ export function dayName(days: number): string {
   return days === 0 ? `Today, ${date}` : days === 1 ? `Yesterday, ${date}` : date;
 }
 
+/** How long a job has been up: "Today", "Yesterday", "12 days ago". */
+export const upWords = (days: number): string =>
+  days === 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`;
+
 /** The seven days ending `days` ago: "Dec 9 to 15", "Nov 25 to Dec 1". */
 export function weekName(days: number): string {
   const from = name(days + 6, false);

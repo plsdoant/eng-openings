@@ -3,7 +3,7 @@
 import React, { memo, useRef, useState } from "react";
 import { FAMILIES } from "@/lib/families";
 import { Dialog, SearchField, Views } from "../controls";
-import { payWords, placeWords, plural, safeUrl, shortDate, unbroken } from "../words";
+import { payWords, placeWords, plural, safeUrl, shortDate, unbroken, upWords } from "../words";
 import type { FilterProps } from "./FilterControls";
 import { JobDetail, type JobActions } from "./JobDetail";
 import { limit } from "./JobRow";
@@ -328,6 +328,13 @@ const SimpleRow = memo(function SimpleRow({
       </React.Fragment>
     ));
   const place = <span className="row-place">{placeWords(job)}</span>;
+  // Without a posting date, it is the day the bot found it.
+  const up = (
+    <span className="row-up">
+      <span className="sr">{job.posted_ts ? "Posted " : "Found "}</span>
+      {upWords(job.days)}
+    </span>
+  );
   return (
     <li
       className="simple-row"
@@ -346,11 +353,14 @@ const SimpleRow = memo(function SimpleRow({
       </h3>
       {stacked ? (
         <p className="row-facts">
-          <b>{job.company}</b> {place}
+          <b>{job.company}</b> {place} {up}
           {says}
         </p>
       ) : (
-        place
+        <>
+          {place}
+          {up}
+        </>
       )}
       <div className="row-acts">
         {!open && !phone && (
