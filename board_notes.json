@@ -1,1 +1,876 @@
-{"proposed": {}, "failed": {}, "unsupported": {}}
+{
+ "proposed": {},
+ "failed": {
+  "lever/cesiumastro": {
+   "company": "CesiumAstro",
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "checked": "2027-01-01"
+  },
+  "workday/dell.wd1/External": {
+   "company": "Dell Technologies",
+   "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
+   "checked": "2027-01-01"
+  },
+  "workday/gtsgbu.wd3/Careers": {
+   "company": "Hitachi",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "checked": "2027-01-01"
+  },
+  "workday/milestone.wd1/Milestone_External": {
+   "company": "Legrand",
+   "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
+   "checked": "2027-01-01"
+  },
+  "workday/plexus.wd5/Plexus_Careers": {
+   "company": "Plexus",
+   "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
+   "checked": "2027-01-01"
+  },
+  "workday/symbotic.wd1/Symbotic": {
+   "company": "Symbotic",
+   "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
+   "checked": "2027-01-01"
+  }
+ },
+ "unsupported": {
+  "Acuity Brands": {
+   "via": [
+    "careers.acuityinc.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "ADDMAN Engineering": {
+   "via": [
+    "Paylocity"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Advanced Robotics for Manufacturing": {
+   "via": [
+    "JazzHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Akuna Capital University": {
+   "via": [
+    "Greenhouse on its own site"
+   ],
+   "noted": "2027-01-01"
+  },
+  "AMAX": {
+   "via": [
+    "Workable"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Amazon": {
+   "via": [
+    "amazon.jobs"
+   ],
+   "noted": "2027-01-01"
+  },
+  "AMD": {
+   "via": [
+    "careers.amd.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "AMETEK": {
+   "via": [
+    "jobs.ametek.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Amrize (Lafarge)": {
+   "via": [
+    "careers.amrize.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "ANDRITZ": {
+   "via": [
+    "careers.andritz.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Apogee Enterprises, Inc.": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Apple": {
+   "via": [
+    "jobs.apple.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "ASRC Federal": {
+   "via": [
+    "Dayforce"
+   ],
+   "noted": "2027-01-01"
+  },
+  "ASTM International": {
+   "via": [
+    "ADP"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Baltimore Aircoil Company": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Berkshire Grey": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "bioMérieux": {
+   "via": [
+    "Jobvite"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Black & Veatch": {
+   "via": [
+    "careers.bv.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Blount Fine Foods": {
+   "via": [
+    "Jobvite"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Blue Bird": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "BMW Group": {
+   "via": [
+    "jobs.bmwgroup.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Bombardier": {
+   "via": [
+    "jobs.bombardier.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Boston Scientific": {
+   "via": [
+    "Eightfold",
+    "jobs.bostonscientific.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Brewer Science": {
+   "via": [
+    "recruitingbypaycor.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "BSA Lifestructures": {
+   "via": [
+    "ADP"
+   ],
+   "noted": "2027-01-01"
+  },
+  "BWXT": {
+   "via": [
+    "careers.bwxt.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Cadillac Formula 1 Team": {
+   "via": [
+    "Workable"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Canyon AeroConnect": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Cirrus Logic": {
+   "via": [
+    "Lever EU"
+   ],
+   "noted": "2027-01-01"
+  },
+  "CN": {
+   "via": [
+    "careers.cn.ca"
+   ],
+   "noted": "2027-01-01"
+  },
+  "CNH Industrial": {
+   "via": [
+    "join.cnh.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Corning": {
+   "via": [
+    "corningjobs.corning.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Coty": {
+   "via": [
+    "careers.coty.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "CRH (Dufferin Construction)": {
+   "via": [
+    "jobs.crh.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Dana Incorporated": {
+   "via": [
+    "jobs.dana.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Domtar": {
+   "via": [
+    "jobs.domtar.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Dr. Oetker": {
+   "via": [
+    "jobs.oetker.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Drive Medical": {
+   "via": [
+    "ADP"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Eaton": {
+   "via": [
+    "Eightfold"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Enovation Controls": {
+   "via": [
+    "Paylocity"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Epiroc": {
+   "via": [
+    "careerprofile.epiroc.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Extant Aerospace": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Forterra": {
+   "via": [
+    "Rippling"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Galvion": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Garmin": {
+   "via": [
+    "careers.garmin.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Getinge": {
+   "via": [
+    "careers.getinge.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Google": {
+   "via": [
+    "google.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "GTI Energy": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Gulfstream": {
+   "via": [
+    "careers.gulfstream.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Hader Solutions": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Hatch": {
+   "via": [
+    "Jobright",
+    "jobs.hatch.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Hubbell": {
+   "via": [
+    "careers.hubbell.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Hudson River Trading": {
+   "via": [
+    "Greenhouse on its own site"
+   ],
+   "noted": "2027-01-01"
+  },
+  "iA": {
+   "via": [
+    "ADP"
+   ],
+   "noted": "2027-01-01"
+  },
+  "IBM": {
+   "via": [
+    "Jobright",
+    "careers.ibm.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "IMC Trading": {
+   "via": [
+    "Greenhouse EU"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Impulse Space": {
+   "via": [
+    "Pinpoint"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Intrepid Control Systems": {
+   "via": [
+    "Paylocity"
+   ],
+   "noted": "2027-01-01"
+  },
+  "JARP Industries, Inc.": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
+  "John Deere": {
+   "via": [
+    "Eightfold",
+    "jobs.deere.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Johns Hopkins Applied Physics Laboratory": {
+   "via": [
+    "careers.jhuapl.edu"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Johnson Health Tech Companies": {
+   "via": [
+    "Paylocity"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Keurig Dr Pepper": {
+   "via": [
+    "Eightfold"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Keysight Technologies": {
+   "via": [
+    "jobs.keysight.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Kiewit": {
+   "via": [
+    "kiewitcareers.kiewit.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Kinross Gold": {
+   "via": [
+    "jobs.kinross.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Koch Industries": {
+   "via": [
+    "Avature"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Komatsu": {
+   "via": [
+    "komatsu.jobs"
+   ],
+   "noted": "2027-01-01"
+  },
+  "L3Harris Technologies": {
+   "via": [
+    "jobs.l3harris.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Landis+Gyr": {
+   "via": [
+    "careers.landisgyr.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Lands' End": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Legence": {
+   "via": [
+    "Dayforce"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Leonardo DRS": {
+   "via": [
+    "careers.leonardodrs.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Lincoln Electric": {
+   "via": [
+    "jobs.lincolnelectric.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Lockheed Martin": {
+   "via": [
+    "Eightfold"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Lunar Outpost": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "MACOM": {
+   "via": [
+    "Cornerstone"
+   ],
+   "noted": "2027-01-01"
+  },
+  "McKinley Architecture and Engineering": {
+   "via": [
+    "Paylocity"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Meta": {
+   "via": [
+    "metacareers.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Microsoft": {
+   "via": [
+    "apply.careers.microsoft.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Mitchell Plastics": {
+   "via": [
+    "Dayforce"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Mitsubishi Electric Research Laboratories": {
+   "via": [
+    "merl.clearcompany.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "North Atlantic Industries": {
+   "via": [
+    "Paylocity"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Novelis": {
+   "via": [
+    "iCIMS"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Nutrien": {
+   "via": [
+    "jobs.nutrien.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "NYC Department of Environmental Protection (NYC DEP)": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Palomar Products": {
+   "via": [
+    "JazzHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Peter Basso Associates": {
+   "via": [
+    "JazzHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "PhysicsX": {
+   "via": [
+    "Greenhouse EU"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Punchcut": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Qorvo": {
+   "via": [
+    "careers.qorvo.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Qualcomm": {
+   "via": [
+    "Eightfold",
+    "careers.qualcomm.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Quantinuum": {
+   "via": [
+    "Lever EU"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Rambus": {
+   "via": [
+    "iCIMS"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Rantec Power Systems Inc.": {
+   "via": [
+    "JazzHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Red Rabbit Robotics": {
+   "via": [
+    "Workable"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Redwire": {
+   "via": [
+    "recruitingbypaycor.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Rivian": {
+   "via": [
+    "careers.rivian.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Rolls-Royce Motorcars": {
+   "via": [
+    "jobs.bmwgroup.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Sandia National Laboratories": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Schaeffler": {
+   "via": [
+    "jobs.schaeffler.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Schneider Electric": {
+   "via": [
+    "se.jibeapply.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Seagate Technology": {
+   "via": [
+    "seagatecareers.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Shamrock Foods": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Shure": {
+   "via": [
+    "iCIMS"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Siemens": {
+   "via": [
+    "Avature"
+   ],
+   "noted": "2027-01-01"
+  },
+  "SIG SAUER": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Simplot": {
+   "via": [
+    "careers.simplot.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Skyworks": {
+   "via": [
+    "careers.skyworksinc.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Skyworks Solutions": {
+   "via": [
+    "careers.skyworksinc.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Southern States": {
+   "via": [
+    "JazzHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Specter Aerospace": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Spectral AI": {
+   "via": [
+    "ADP"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Spirit AeroSystems": {
+   "via": [
+    "careers.spiritaero.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Starkey": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "STMicroelectronics": {
+   "via": [
+    "Eightfold"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Stryten": {
+   "via": [
+    "jobs.stryten.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Sumitomo Electric Wiring Systems": {
+   "via": [
+    "Jobvite"
+   ],
+   "noted": "2027-01-01"
+  },
+  "SurePoint Ag Systems": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Syensqo": {
+   "via": [
+    "careers.syensqo.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Synopsys": {
+   "via": [
+    "Avature"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Tarana Wireless": {
+   "via": [
+    "JazzHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Teck": {
+   "via": [
+    "jobs.teck.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Tencent": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Teradyne": {
+   "via": [
+    "jobs.teradyne.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Tesla": {
+   "via": [
+    "tesla.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "TetraMem": {
+   "via": [
+    "tetramem.clearcompany.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Textron": {
+   "via": [
+    "Taleo"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Torus": {
+   "via": [
+    "Rippling"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Two Sigma": {
+   "via": [
+    "Avature"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Vallourec": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Vantage MedTech": {
+   "via": [
+    "JazzHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Vestal": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Werfen": {
+   "via": [
+    "iCIMS"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Westinghouse Electric Company": {
+   "via": [
+    "careers.westinghousenuclear.com"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Williams International": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Wing": {
+   "via": [
+    "Greenhouse on its own site"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Würth Elektronik": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Zimmer Biomet Holdings": {
+   "via": [
+    "careers.zimmerbiomet.com"
+   ],
+   "noted": "2027-01-01"
+  }
+ }
+}
