@@ -384,7 +384,7 @@ If a run is still going when the next one starts, the next one waits. A run mark
 | cron-job.org | Free | |
 | Discord | Free | |
 
-If Workday refuses a request, the bot leaves it alone for an hour and carries on. That is normal now and then.
+If a Workday server refuses a request, the bot waits and tries again. If it keeps refusing, the bot leaves that server alone for an hour and carries on with the others. That is normal now and then.
 
 ## Pause it
 

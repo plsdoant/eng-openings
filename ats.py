@@ -237,18 +237,26 @@ _TIMEOUT = 25
 _UA = "Mozilla/5.0 (compatible; eng-openings)"
 
 # Boards that share a host also share its rate limit, so requests to one
-# provider are spaced out by this many seconds.
+# provider are spaced out by this many seconds. Each Workday server (wd1, wd5,
+# ...) has its own limit, shared by every company on it, so each counts as a
+# provider of its own: one that refuses doesn't hold up the others.
 _GAP = {"workday": 1.0, "oracle": 0.5, "smartrecruiters": 0.1}
 _SLOWEST_GAP = 2.0
 _TRIES = 3
+_WORKERS = 8                # boards read at once, per provider
+_WD_WORKERS = 4             # ...and per Workday server
 
 # "Too many requests" is a no, and the bot takes it as one. Everyone asking
-# that provider waits, longer each time, and once the waits below are used up
-# it is left alone until the next run. Workday gets no second try: it sits
-# behind Cloudflare, which answers a busy caller with a browser challenge.
-# Boards skipped that way count as failed, so their jobs stay open.
+# that provider waits, longer each time, then goes on more slowly, and once the
+# waits below are used up it is left alone until the next run. A 429 from
+# Workday is a Cloudflare check that pushing on only keeps up, so its servers
+# get longer waits and a limit on the total, and return to full pace only after
+# a run of answers. Boards skipped that way count as failed, so their jobs stay
+# open.
 _HOLDS = [5, 20, 60]
-_NO_SECOND_TRY = {"workday"}
+_WD_HOLDS = [15, 30, 60]
+_WD_MAX_HELD = 120          # most seconds one Workday server is waited for per run
+_WD_RECOVER = 50            # answers in a row before it's back at full pace
 
 # Workday boards are read a batch per run, the longest unread first: with a run
 # every 15 minutes, about 50 an hour. Oracle's are read at most once an hour.
@@ -268,47 +276,77 @@ class _Pace:
     """When the next request to one provider may go."""
 
     def __init__(self, provider):
-        self.provider, self.gap = provider, _GAP.get(provider, 0)
+        self.provider, self.workday = provider, bool(_WD_SERVER.fullmatch(provider))
+        self.full_gap = self.gap = _GAP.get("workday" if self.workday else provider, 0)
+        self.holds = _WD_HOLDS if self.workday else _HOLDS
         self.lock = threading.Lock()
         self.next_at = self.held_until = 0.0
-        self.refusals = 0
-        self.holds = [] if provider in _NO_SECOND_TRY else _HOLDS
+        self.refusals = self.answers = self.held = 0
+        self.requests = self.refused_count = 0      # for the log
+        self.closed = False
 
     def wait(self):
-        with self.lock:
-            if self.refusals > len(self.holds):
-                raise Refused(f"{self.provider} is refusing requests; skipped until the next run")
-            now = time.monotonic()
-            at = max(self.next_at, self.held_until, now)
-            self.next_at = at + self.gap
-        time.sleep(max(0, at - now))
-        return at
+        """Block until the provider may be asked; returns the time of asking."""
+        while True:
+            with self.lock:
+                if self.closed:
+                    raise Refused(f"{self.provider} is refusing requests; skipped until the next run")
+                now = time.monotonic()
+                at = max(self.next_at, self.held_until)
+                if at <= now:
+                    self.next_at = now + self.gap
+                    self.requests += 1
+                    return now
+            time.sleep(at - now)        # then look again: a hold may have begun
 
     def refused(self, sent_at, retry_after=0):
         with self.lock:
-            if sent_at < self.held_until:
+            self.refused_count += 1
+            if self.closed or sent_at < self.held_until:
                 return              # sent before the hold: the same refusal
+            self.answers = 0
+            if self.refusals == len(self.holds):
+                self.closed = True
+                return
+            hold = max(self.holds[self.refusals], min(retry_after, 120))
+            if self.workday and self.held + hold > _WD_MAX_HELD:
+                self.closed = True
+                return
             self.refusals += 1
-            if self.refusals <= len(self.holds):
-                hold = max(self.holds[self.refusals - 1], min(retry_after, 120))
-                self.held_until = time.monotonic() + hold
-                self.gap = min(max(self.gap, 0.1) * 1.5, _SLOWEST_GAP)
+            self.held += hold
+            self.held_until = time.monotonic() + hold
+            self.gap = min(max(self.gap, 0.1) * 1.5, _SLOWEST_GAP)
 
-    def answered(self):
+    def answered(self, sent_at):
         with self.lock:
-            self.refusals = 0
+            if self.closed or not self.refusals or sent_at < self.held_until:
+                return
+            self.answers += 1
+            if not self.workday:
+                self.refusals = 0
+            elif self.answers >= _WD_RECOVER:
+                self.refusals, self.gap = 0, self.full_gap
 
 
+_WD_SERVER = re.compile(r"wd\d+")
 _paces, _paces_lock = {}, threading.Lock()
+
+
+def _server(kind, slug):
+    """What a board shares its rate limit with: 'wd1', or 'greenhouse'."""
+    return slug.split("/", 1)[0].rpartition(".")[2].lower() if kind == "workday" else kind
 
 
 def _pace_for(url):
     host = (urlparse(url).hostname or "").lower()
-    provider = "workday" if "myworkday" in host else \
+    workday = re.search(r"(?:^|\.)(wd\d+)\.myworkday(?:jobs|site)\.com$", host)
+    provider = workday[1] if workday else \
         "oracle" if host.endswith("oraclecloud.com") else \
         "smartrecruiters" if "smartrecruiters" in host else host
     with _paces_lock:
-        return _paces.setdefault(provider, _Pace(provider))
+        if provider not in _paces:
+            _paces[provider] = _Pace(provider)
+        return _paces[provider]
 
 
 def request_json(url, ssl_ctx, body=None):
@@ -325,7 +363,7 @@ def request_json(url, ssl_ctx, body=None):
             req = urllib.request.Request(url, data=data, headers=headers)
             with urllib.request.urlopen(req, timeout=_TIMEOUT, context=ssl_ctx) as r:
                 out = json.loads(r.read().decode())
-            pace.answered()
+            pace.answered(sent_at)
             return out
         except urllib.error.HTTPError as e:
             if e.code == 429:
@@ -352,6 +390,7 @@ def _get(url, ssl_ctx):
 
 
 _INTERN_WORD = re.compile(r"\b(intern(ship)?s?|co-?ops?)\b", re.I)
+_COOP_WORD = re.compile(r"\bco[- ]?ops?\b", re.I)
 
 
 def _places(*names):
@@ -550,6 +589,10 @@ def _workday(slug, ctx):
             if offset == 0:      # some sites report 0 on every later page
                 total, facets = d.get("total") or 0, d.get("facets") or []
             posts = d.get("jobPostings") or []
+            # The intern search already finds nearly everything, so the co-op
+            # one goes on only while its pages still have co-op titles.
+            if term == "co-op" and not any(_COOP_WORD.search(j.get("title") or "") for j in posts):
+                total = 0
             for j in posts:
                 path = j.get("externalPath") or ""
                 if not path:
@@ -648,12 +691,13 @@ def tag(kind, slug):
 
 def pick(companies, polled, per_run, now):
     """(the boards to read this run, the ones whose turn it isn't). polled is
-    {tag: when last tried}, and {"refused/kind": when a provider said stop}."""
+    {tag: when last tried}, and {"refused/wd1": when a provider said stop}."""
     last = lambda c: polled.get(tag(*c), 0)
-    workday = sorted((c for c in companies if c[0] == "workday"), key=last)
-    waiting = set(workday[per_run:]) | {
-        c for c in companies if now - last(c) < _EVERY.get(c[0], 0)
-        or now - polled.get("refused/" + c[0], 0) < _PAUSE}
+    waiting = {c for c in companies if now - last(c) < _EVERY.get(c[0], 0)
+               or now - polled.get("refused/" + _server(*c), 0) < _PAUSE}
+    # Turns go to the servers that aren't resting.
+    workday = sorted((c for c in companies if c[0] == "workday" and c not in waiting), key=last)
+    waiting.update(workday[per_run:])
     return [c for c in companies if c not in waiting], [c for c in companies if c in waiting]
 
 
@@ -671,17 +715,28 @@ def fetch_ats(ssl_ctx, companies=None, failed=None, polled=None, read=None, work
     failed.update(id_prefix(*c) for c in waiting)
     # The one read longest ago goes first, for when a provider cuts us off.
     todo.sort(key=lambda c: polled.get(tag(*c), 0))
-    jobs, failures = [], []
+    jobs, failures, finished = [], [], {}
+    start = time.monotonic()
 
     def one(item):
         kind, slug = item
         try:
-            return item, _FETCHERS[kind](slug, ssl_ctx), None
+            return _FETCHERS[kind](slug, ssl_ctx), None
         except Exception as e:
-            return item, [], f"{type(e).__name__}: {e}"
+            return [], f"{type(e).__name__}: {e}"
+        finally:
+            finished[_server(kind, slug)] = time.monotonic()
 
-    with cf.ThreadPoolExecutor(8) as ex:
-        for item, result, err in ex.map(one, todo):
+    servers, pools, results = {}, [], {}
+    for item in todo:
+        servers.setdefault(_server(*item), []).append(item)
+    try:
+        for items in servers.values():
+            size = _WD_WORKERS if items[0][0] == "workday" else _WORKERS
+            pools.append(ex := cf.ThreadPoolExecutor(min(size, len(items))))
+            results.update((item, ex.submit(one, item)) for item in items)
+        for item in todo:
+            result, err = results[item].result()
             jobs.extend({**j, "_board": tag(*item)} for j in result)
             if err:
                 failures.append((*item, err))
@@ -690,17 +745,26 @@ def fetch_ats(ssl_ctx, companies=None, failed=None, polled=None, read=None, work
                 read.add(tag(*item))
             if not (err or "").startswith("Refused"):
                 polled[tag(*item)] = now
+    finally:
+        for ex in pools:
+            ex.shutdown(cancel_futures=True)
 
     refused = [f for f in failures if f[2].startswith("Refused")]
-    polled.update({"refused/" + kind: now for kind, _, msg in failures
-                   if msg.startswith("Refused") or (kind in _NO_SECOND_TRY and "429" in msg)})
+    polled.update({"refused/" + _server(kind, slug): now for kind, slug, msg in failures
+                   if msg.startswith("Refused") or (kind == "workday" and "HTTP Error 429" in msg)})
     for kind, slug, msg in failures:
         if not msg.startswith("Refused"):
             print(f"  WARN ats {kind}/{slug}: {msg}", file=sys.stderr)
-    if refused:
-        print(f"  WARN ats: {len(refused)} boards skipped, {refused[0][2]}", file=sys.stderr)
+    for msg in sorted({f[2] for f in refused}):
+        print(f"  WARN ats: {sum(f[2] == msg for f in refused)} boards skipped, {msg}", file=sys.stderr)
     print(f"  fetched {len(jobs):,} from {len(todo) - len(failures)} company boards"
           f" ({len(failures)} failed, {len(waiting)} waiting their turn)")
+    for server in sorted(servers, key=finished.get, reverse=True):
+        lost = sum(_server(kind, slug) == server for kind, slug, _ in failures)
+        line = f"    {server:<16}{finished[server] - start:>5.0f}s  {len(servers[server])} boards, {lost} failed"
+        if pace := _paces.get(server):
+            line += f"; {pace.requests} requests, {pace.refused_count} refused"
+        print(line)
     return jobs
 
 

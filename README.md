@@ -65,8 +65,13 @@ Try a title: `python3 filters.py "Process Engineer Co-op" "Boise, ID"`
 - Company boards on Greenhouse, Lever, Ashby, SmartRecruiters, Workday and Oracle.
 
 **Workday** limits how often it can be asked. The bot reads 13 boards a run in
-turn, about 50 an hour, one request a second. At the first refusal it stops, and
-leaves Workday alone for an hour. It does not try to get around refusals.
+turn, about 50 an hour. Each Workday server (`wd1`, `wd5`, ...) has its own
+limit, so each is asked at most once a second. After a refusal the bot leaves
+that server alone for 15 seconds or more, then goes on more slowly until it has
+had 50 answers in a row. If it keeps refusing, or has been waited for two
+minutes in all, the bot leaves that server alone for an hour and the others
+carry on. It does not try to get around refusals. Each run's log lists the time,
+requests and refusals per server.
 
 **Oracle** boards are read through the public address their career sites use, at
 most hourly. Oracle's and the employers' terms have not been reviewed.

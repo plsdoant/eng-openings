@@ -79,6 +79,13 @@ class Workday(unittest.TestCase):
             return {"total": 45 if start == 0 and rows else 0, "jobPostings": rows}
         self.assertEqual(len(self.pull(answer)[0]), 45)
 
+    def test_the_coop_search_stops_at_a_page_without_coops(self):
+        def answer(body):
+            coop = body["searchText"] == "co-op" and body["offset"] < 20
+            return {"total": 60, "jobPostings": [self.post(body["offset"], "Quality Co-op" if coop else "Quality Intern")]}
+        self.assertEqual([(a["searchText"], a["offset"]) for a in self.pull(answer)[1]],
+                         [("intern", 0), ("intern", 20), ("intern", 40), ("co-op", 0), ("co-op", 20)])
+
     def test_the_intern_job_type_is_asked_for(self):
         def answer(body):
             if body["appliedFacets"]:
@@ -135,11 +142,55 @@ class Manners(unittest.TestCase):
         self.assertEqual(self.ask(429, 429, 200), {})
         self.assertGreaterEqual(self.clock, 25)
 
-    def test_workday_is_left_alone_after_one_refusal(self):
+    def test_workday_waits_then_goes_on(self):
+        self.assertEqual(self.ask(429, 200), {})
+        self.assertGreaterEqual(self.clock, ats._WD_HOLDS[0])
+
+    def test_a_workday_server_that_keeps_refusing_is_left_alone(self):
         with self.assertRaises(urllib.error.HTTPError):
-            self.ask(429)
+            self.ask(429, 429, 429, 429)
         with self.assertRaises(ats.Refused):
             self.ask()          # not even one more request
+        self.host = "https://wd5.myworkdaysite.com/a"
+        self.assertEqual(self.ask(200), {})         # another server isn't affected
+
+    def drive(self, pace, n, refuse=()):
+        """Send n requests one after another, the numbered ones refused."""
+        for i in range(n):
+            sent = pace.wait()
+            pace.refused(sent) if i in refuse else pace.answered(sent)
+
+    def test_requests_to_a_server_are_spaced(self):
+        pace = ats._Pace("wd1")
+        times = [pace.wait() for _ in range(4)]
+        self.assertTrue(all(b - a >= 1 - 1e-6 for a, b in zip(times, times[1:])))
+
+    def test_a_burst_counts_as_one_refusal(self):
+        pace = ats._Pace("wd1")
+        for sent in [pace.wait() for _ in range(4)]:
+            pace.refused(sent)
+        self.assertEqual((pace.refusals, pace.refused_count, pace.closed), (1, 4, False))
+
+    def test_full_pace_returns_after_enough_answers(self):
+        pace = ats._Pace("wd1")
+        self.drive(pace, ats._WD_RECOVER, refuse={0})
+        self.assertGreater(pace.gap, pace.full_gap)
+        self.drive(pace, 1)
+        self.assertEqual((pace.gap, pace.refusals), (pace.full_gap, 0))
+
+    def test_a_refusal_restarts_the_count_and_early_answers_dont_count(self):
+        pace = ats._Pace("wd1")
+        early = pace.wait()
+        self.drive(pace, ats._WD_RECOVER + 5, refuse={0, 30})
+        self.assertEqual((pace.refusals, pace.answers), (2, ats._WD_RECOVER + 5 - 31))
+        pace.answered(early)
+        self.assertEqual(pace.answers, ats._WD_RECOVER + 5 - 31)
+
+    def test_total_wait_is_capped_however_often_it_recovers(self):
+        pace = ats._Pace("wd1")
+        with self.assertRaises(ats.Refused):
+            self.drive(pace, 5000, refuse=set(range(0, 5000, ats._WD_RECOVER + 1)))
+        self.assertLessEqual(pace.held, ats._WD_MAX_HELD)
 
 
 class Turns(unittest.TestCase):
@@ -167,14 +218,19 @@ class Turns(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()):
             jobs = ats.fetch_ats(None, boards, failed, polled, read, workday=2)
         self.assertEqual(failed, {"wd-bad-", "wd-later-", "no answer workday/bad.wd1/S"})
-        self.assertEqual((set(polled), read), ({"workday/ok.wd1/S", "refused/workday"}, {"workday/ok.wd1/S"}))
+        self.assertEqual((set(polled), read), ({"workday/ok.wd1/S", "refused/wd1"}, {"workday/ok.wd1/S"}))
         self.assertEqual([j["_board"] for j in jobs], ["workday/ok.wd1/S"])
 
 
     def test_a_provider_that_said_stop_is_left_alone_for_an_hour(self):
-        boards, polled = [("workday", "a.wd1/S"), ("lever", "x")], {"refused/workday": 10 ** 9}
+        boards, polled = [("workday", "a.wd1/S"), ("lever", "x")], {"refused/wd1": 10 ** 9}
         for minutes, todo in ((15, boards[1:]), (45, boards[1:]), (61, boards)):
             self.assertEqual(ats.pick(boards, polled, 9, 10 ** 9 + minutes * 60)[0], todo)
+
+    def test_a_resting_server_gives_its_turns_to_the_others(self):
+        boards = [("workday", "a.wd1/S"), ("workday", "b.wd5/S"), ("workday", "c.wd5/S")]
+        polled = {"refused/wd1": 10 ** 9, "workday/b.wd5/S": 5, "workday/c.wd5/S": 6}
+        self.assertEqual(ats.pick(boards, polled, 1, 10 ** 9 + 900)[0], [boards[1]])
 
 
 class OtherSources(unittest.TestCase):
